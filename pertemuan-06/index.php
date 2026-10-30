@@ -144,12 +144,11 @@ switch ($programStudi) {
 			<h2>Kontak</h2>
 
 			<p>
-				Kunjungi
-				<?php if (PROFIL_GITHUB !== ""): ?>
-					<a target="_blank" rel="noopener noreferrer" href="https://github.com/<?= htmlspecialchars(PROFIL_GITHUB) ?>">profil GitHub saya</a>.
-				<?php else: ?>
-					profil GitHub saya (username belum diisi).
-				<?php endif; ?>
+				 Kunjungi profil GitHub saya
+    <a href="https://github.com/Ringozareka-r/2611500062-PWD-TI1A-2627-1"
+       target="_blank"
+       rel="noopener noreferrer">
+        Klik di sini
 			</p>
 
 			<form id="contactForm" action="index.php" method="get" novalidate>
