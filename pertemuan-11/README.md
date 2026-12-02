@@ -237,3 +237,19 @@ Ringkasan tahap koneksi:
 | Uji gagal (D.6) | *"Koneksi ke basis data gagal."* (disertai Warning PHP 1049) |
 
 **Pengujian:** `koneksi.php` berisi kode akhir dengan `$database = "db_pwd_2611500062"`, `uji_koneksi.php` sudah tidak ada di direktori, dan riwayat commit D.1–D.6 sudah di-push ke GitHub (`origin/main`). Hasil: **sesuai**.
+
+---
+
+## E. Mengintegrasikan Koneksi ke Halaman Utama
+
+### E.1. Memuat Berkas `koneksi.php` Menggunakan `require_once()`
+
+`require_once()` memuat berkas lain ke berkas PHP, sekaligus memastikan berkas itu ada dan hanya dimuat sekali dalam satu eksekusi. Jika berkas tidak ditemukan, terjadi *fatal error*. Penulisan yang akan dipakai:
+
+```php
+require_once("koneksi.php");
+```
+
+Path `koneksi.php` relatif terhadap direktori berkas pemanggil (`pertemuan-11/`).
+
+**Pengujian:** Nama berkas `koneksi.php` sama persis dengan berkas yang ada di `pertemuan-11/` (huruf kecil, sejajar `index.php`). Hasil: **sesuai**.
