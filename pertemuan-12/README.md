@@ -302,3 +302,20 @@ Validasi JavaScript (`script.js`) memblokir pengiriman data tidak valid. Untuk m
 | 3 | Semua valid (Dewi Anggraini, dewi@example.com, 4, 2026-12-02, saran, HTML, SI, pesan) | Tidak ada pesan kesalahan. Belum ada INSERT, jumlah data tetap 3 |
 
 Atribut formulir sudah kembali menjadi `data-validation="contact"`, dan `php -l` tidak menemukan galat. Hasil: **sesuai**. PHP tetap memvalidasi data meskipun validasi JavaScript dilewati.
+
+---
+
+## E. Mengimplementasikan Penyimpanan Data Menggunakan MySQLi Prepared Statement
+
+### E.1. Menentukan Kueri INSERT pada Tabel Kontak
+
+Pada cabang `else` (semua data lolos validasi), setelah `implode()`, ditambahkan:
+
+```php
+// Menyiapkan kueri INSERT.
+$sqlInsert = "INSERT INTO tbl_kontak_2611500062
+	(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+	VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+```
+
+**Pengujian:** Nama tabel `tbl_kontak_2611500062` dan 8 kolom (`nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan`) sama dengan struktur di phpMyAdmin, tanpa `id` karena `AUTO_INCREMENT`. Ada **8 placeholder** `?` untuk 8 kolom. Kueri yang sama berhasil di-`PREPARE` langsung di MySQL (*prepare OK*), dan `php -l` tidak menemukan galat. Hasil: **sesuai**.

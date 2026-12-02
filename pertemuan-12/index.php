@@ -143,7 +143,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		// Menggabungkan pilihan minat menjadi satu teks.
 		$minat = implode(", ", $minatValid);
 
-		// Penyimpanan data ke basis data dibahas pada Bagian E.
+		// Menyiapkan kueri INSERT.
+		$sqlInsert = "INSERT INTO tbl_kontak_2611500062
+			(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 	}
 
 	// Mengarahkan kembali browser ke halaman GET.
