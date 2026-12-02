@@ -208,3 +208,13 @@ Rancangan akhir tabel `tbl_kontak_2611500062` terdiri atas **sembilan atribut**:
 | 9 | `pesan` | `VARCHAR(300)` | - |
 
 **Pengujian:** Seluruh delapan data formulir P9 terwakili (atribut 2–9), tipe data sesuai karakteristik masing-masing, dan hanya `id` yang ditetapkan sebagai `PRIMARY KEY` dengan `AUTO_INCREMENT`. Hasil: **sesuai**.
+
+---
+
+## E. Membuat Basis Data dan Tabel Menggunakan phpMyAdmin
+
+### E.1. Membuka phpMyAdmin
+
+Laragon dijalankan (Apache dan MySQL aktif), kemudian `http://localhost/phpmyadmin/` dibuka dan login dengan `root` tanpa password (lihat B.3).
+
+**Pengujian:** phpMyAdmin 5.2.3 terbuka dan menampilkan antarmuka pengelolaan basis data. Panel navigasi kiri menampilkan basis data bawaan `information_schema`, `mysql`, `performance_schema`, dan `sys`. Hasil: **berhasil**.
