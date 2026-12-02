@@ -283,3 +283,22 @@ Hanya nilai `HTML` atau `CSS` yang diterima. Nilai lain dibuang, lalu pilihan ya
 | `HTML`, `JS`, `["x"]`, `CSS` (campuran) | `["HTML","CSS"]` | `"HTML, CSS"` (nilai asing dan larik bersarang dibuang) |
 
 `php -l` tidak menemukan galat. Hasil: **sesuai**.
+
+### D.6. Menguji Validasi dan Normalisasi Data Formulir
+
+Agar pesan PHP dapat diamati di halaman, ditambahkan:
+
+- penyimpanan `$oldInput`, lalu jika `count($errors) > 0` maka `$_SESSION["form_errors"]` dan `$_SESSION["old_input"]` diisi (jika tidak ada error, data siap untuk INSERT pada Bagian E);
+- setelah redirect (GET), pesan diambil dari session lalu dihapus (`unset`), dan ditampilkan sebagai daftar `<ul class="form-feedback-error">` di atas formulir. Kode ini dijelaskan lebih lanjut pada Bagian F.
+
+Validasi JavaScript (`script.js`) memblokir pengiriman data tidak valid. Untuk menguji PHP secara langsung, atribut formulir **diubah sementara** menjadi `data-validation="nonaktif"`, lalu **dikembalikan** ke `data-validation="contact"` setelah pengujian.
+
+**Pengujian melalui peramban (hasil aktual):**
+
+| No. | Masukan | Pesan yang tampil setelah redirect ke `index.php#contact` |
+| --- | --- | --- |
+| 1 | nama `Ab`, email `dewi@`, semester `20`, tanggal kosong, jenis pesan & minat tidak dipilih, prodi kosong, pesan hanya spasi | 8 pesan: *Nama harus diisi 3 sampai 50 karakter.* · *Alamat email tidak valid.* · *Semester harus berupa angka 1 sampai 14.* · *Tanggal kunjungan tidak valid.* · *Jenis pesan tidak valid.* · *Pilih minimal satu topik yang diminati.* · *Program studi tidak valid.* · *Pesan harus diisi dan maksimal 300 karakter.* |
+| 2 | nama `  Dewi Anggraini  ` (berspasi), email `dewi.example.com`, semester `0`, sisanya valid | Hanya 2 pesan: *Alamat email tidak valid.* · *Semester harus berupa angka 1 sampai 14.* Nama berspasi lolos karena sudah di-`trim` |
+| 3 | Semua valid (Dewi Anggraini, dewi@example.com, 4, 2026-12-02, saran, HTML, SI, pesan) | Tidak ada pesan kesalahan. Belum ada INSERT, jumlah data tetap 3 |
+
+Atribut formulir sudah kembali menjadi `data-validation="contact"`, dan `php -l` tidak menemukan galat. Hasil: **sesuai**. PHP tetap memvalidasi data meskipun validasi JavaScript dilewati.
