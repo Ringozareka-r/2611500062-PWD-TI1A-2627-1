@@ -75,3 +75,49 @@ Pemeriksaan dilakukan melalui phpMyAdmin (`http://localhost/phpmyadmin/`, login 
 | 5 | Tab **Browse** menampilkan data kontak | Berhasil, 3 data: `1` Budi Santoso, `2` Citra Lestari, `3` Andi Pratama |
 
 Karena basis data dan tabel sudah tersedia dari P10, impor ulang `db_pwd_2611500062.sql` tidak diperlukan.
+
+---
+
+## C. Mengenal Integrasi PHP dengan MySQL Menggunakan MySQLi
+
+### C.1. Peran PHP dan MySQL dalam Aplikasi Web
+
+- **PHP** adalah bahasa sisi peladen (*server-side*) yang menjalankan logika aplikasi. Pada P11, PHP membuat koneksi ke MySQL, menjalankan `SELECT`, mengambil hasil, dan menyiapkan data untuk ditampilkan.
+- **MySQL** adalah sistem manajemen basis data yang menyimpan data kontak secara terstruktur pada tabel `tbl_kontak_2611500062` (dibuat pada P10).
+
+Singkatnya, PHP mengakses dan mengolah data, sedangkan MySQL menyimpan dan menyediakan data.
+
+### C.2. Mengenal Ekstensi MySQLi
+
+MySQLi (*MySQL Improved*) adalah ekstensi PHP untuk berkomunikasi dengan MySQL. Pada P11 digunakan gaya prosedural:
+
+| Fungsi | Kegunaan |
+| --- | --- |
+| `mysqli_connect()` | Membuat koneksi PHP dengan MySQL |
+| `mysqli_query()` | Menjalankan kueri SQL melalui koneksi |
+| `mysqli_fetch_assoc()` | Mengambil satu baris hasil kueri sebagai larik asosiatif |
+
+Pemeriksaan: ekstensi `mysqli` aktif pada PHP 8.3.36 di Laragon (`php -m` menampilkan `mysqli`).
+
+### C.3. Memahami Alur Koneksi PHP dengan MySQL
+
+```
+index.php ──require_once──> koneksi.php ──mysqli_connect()──> MySQL (db_pwd_2611500062)
+    │                              │
+    │                     gagal? → die("Koneksi ke basis data gagal.")
+    ▼
+mysqli_query($koneksi, "SELECT ...") → mysqli_fetch_assoc() → $dataKontak → foreach → HTML
+```
+
+Jika koneksi gagal, data tidak dapat diambil. Karena itu keberhasilan koneksi diperiksa sebelum kueri dijalankan. Konfigurasi koneksi ditempatkan di `koneksi.php` agar dapat dipakai ulang.
+
+### C.4. Mengenal Parameter Koneksi Basis Data
+
+| Parameter | Keterangan | Nilai pada P11 |
+| --- | --- | --- |
+| Host | Alamat peladen MySQL | `localhost` |
+| Username | Nama pengguna MySQL | `root` |
+| Password | Kata sandi pengguna MySQL | `""` (kosong, sesuai MySQL lokal Laragon) |
+| Database | Nama basis data | `db_pwd_2611500062` |
+
+Ketidaksesuaian salah satu parameter (misalnya nama basis data salah) menyebabkan koneksi gagal.
