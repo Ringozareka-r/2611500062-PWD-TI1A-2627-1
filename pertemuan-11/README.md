@@ -463,3 +463,33 @@ Pada P10, bagian hasil kontak menampilkan `$_SESSION["form_data"]` (blok `<?php 
 Setiap `$data` adalah satu baris data kontak dari basis data.
 
 **Pengujian:** `php -l` tidak menemukan galat. Keluaran halaman di dalam `#hasilKontak` berisi **3 elemen `<section>`**, sesuai 3 data di tabel. Bagian session P10 tidak lagi tampil. Hasil: **sesuai**.
+
+### G.3. Menampilkan dan Mengamankan Atribut Data
+
+Di dalam `<section>` pada perulangan `foreach` ditambahkan:
+
+```php
+<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+<p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+<p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+<p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+<p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+<p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+```
+
+- Indeks larik sama dengan nama kolom tabel.
+- `bersihkan()` menjalankan `htmlspecialchars()`, sehingga karakter seperti `<`, `>`, dan `"` diubah menjadi entitas HTML (mencegah XSS).
+- `nl2br()` dipakai **setelah** `bersihkan()` pada `pesan`, sehingga baris baru menjadi `<br />`, sementara tag lain tetap aman.
+
+**Pengujian keamanan (data uji sementara):** Satu baris uji dimasukkan sementara (`id` 4) dengan `nama` = `<b>Uji XSS</b>` dan `pesan` berisi baris baru serta `<script>alert(1)</script>`. Keluaran HTML aktual:
+
+```html
+<p><strong>Nama:</strong> &lt;b&gt;Uji XSS&lt;/b&gt;</p>
+<p><strong>Pesan:</strong> Baris pertama<br />
+Baris kedua &lt;script&gt;alert(1)&lt;/script&gt;</p>
+```
+
+Tag HTML tampil sebagai teks (tidak dijalankan), tidak ada `<script>` mentah di keluaran, dan pergantian baris tampil sebagai `<br />`. Seluruh 9 atribut dari 4 baris tampil. Baris uji kemudian dihapus (`DELETE ... WHERE id=4`, `AUTO_INCREMENT` dikembalikan ke 4), sehingga tabel kembali berisi 3 data awal. Hasil: **berhasil**.
