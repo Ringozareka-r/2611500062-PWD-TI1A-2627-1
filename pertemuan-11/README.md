@@ -397,3 +397,44 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 - `$dataKontak[] = $baris;` menambahkan setiap baris ke akhir larik.
 
 **Pengujian:** `php -l` tidak menemukan galat, dan halaman tetap tampil (HTTP 200) tanpa Warning atau Fatal error. Isi larik diamati pada F.6. Hasil: **sesuai**.
+
+### F.6. Memeriksa Hasil Pengambilan Data
+
+Pemeriksaan sementara ditambahkan setelah perulangan `while`:
+
+```php
+// P11: Pengujian sementara hasil pengambilan data.
+echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>";
+```
+
+Keluaran aktual (diringkas):
+
+```
+array(3) {
+  [0]=> array(9) {
+    ["id"]=> string(1) "1"
+    ["nama"]=> string(12) "Budi Santoso"
+    ["email"]=> string(16) "budi@example.com"
+    ["semester"]=> string(1) "3"
+    ["tanggal"]=> string(10) "2026-11-20"
+    ["jenis_pesan"]=> string(5) "saran"
+    ["minat"]=> string(9) "HTML, CSS"
+    ["prodi"]=> string(2) "SI"
+    ["pesan"]=> string(35) "Mohon tambahkan contoh latihan CSS."
+  }
+  [1]=> array(9) { ["id"]=> "2", ["nama"]=> "Citra Lestari", ... }
+  [2]=> array(9) { ["id"]=> "3", ["nama"]=> "Andi Pratama", ... }
+}
+```
+
+**Pengujian:**
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Jumlah data | `array(3)`, sama dengan jumlah baris di tabel |
+| Struktur setiap baris | `array(9)` dengan kunci `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`, sesuai nama kolom |
+| Tipe nilai | Semua nilai dikembalikan MySQLi sebagai `string`, termasuk `id` dan `semester` |
+
+Setelah diperiksa, kode `var_dump()` **dijadikan komentar** (`/* ... */`) sehingga tidak lagi tampil di halaman (jumlah `<pre>` pada keluaran = 0). Hasil: **sesuai**.
