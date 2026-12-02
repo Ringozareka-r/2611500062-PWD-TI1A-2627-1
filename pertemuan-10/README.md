@@ -65,3 +65,22 @@ Lingkungan pengembangan lokal menggunakan **Laragon**. Layanan dijalankan melalu
 | 1 | Layanan Apache (`httpd`) berjalan | Berhasil, proses `httpd` aktif |
 | 2 | Layanan MySQL (`mysqld`) berjalan pada port 3306 | Berhasil, `SELECT VERSION();` menghasilkan `8.4.3` |
 | 3 | Aplikasi P10 diakses melalui `localhost` | Berhasil, status HTTP 200 |
+
+### B.3. Persiapan phpMyAdmin
+
+phpMyAdmin digunakan untuk membuat basis data, membuat tabel, memasukkan data awal, memeriksa struktur dan data, serta mengekspor basis data ke berkas SQL.
+
+Catatan kondisi awal: saat pertama dibuka, `http://localhost/phpmyadmin/` menampilkan **403 Forbidden** karena phpMyAdmin belum terpasang pada Laragon (direktori `C:\laragon\etc\apps\phpMyAdmin\` belum ada). phpMyAdmin 5.2.3 kemudian diunduh dari situs resmi `phpmyadmin.net` (checksum SHA-256 cocok), diekstrak ke `C:\laragon\etc\apps\phpMyAdmin\`, dan diberi `config.inc.php` dengan `AllowNoPassword = true` agar dapat login sebagai `root` tanpa kata sandi.
+
+Langkah login:
+
+1. Buka `http://localhost/phpmyadmin/`.
+2. Isi **Username** = `root`, kosongkan **Password**, klik **Log in**.
+
+**Pengujian:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | Halaman `http://localhost/phpmyadmin/` dapat dibuka | Berhasil (setelah phpMyAdmin dipasang), status HTTP 200 |
+| 2 | Login dengan `root` dan password kosong | Berhasil, masuk ke halaman utama phpMyAdmin 5.2.3 |
+| 3 | phpMyAdmin terhubung dengan MySQL | Berhasil, panel *Database server* menampilkan `Server: localhost via TCP/IP`, `Server version: 8.4.3 - MySQL Community Server`, `User: root@localhost` |
