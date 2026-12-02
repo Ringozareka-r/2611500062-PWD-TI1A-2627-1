@@ -105,3 +105,20 @@ Bagian formulir Kontak pada `pertemuan-10/index.php` (`<form id="contactForm" ..
 | 8 | Pesan | `pesan` | Textarea | 256 |
 
 **Pengujian:** Kode formulir pada `index.php` diperiksa dengan pencarian atribut `name="..."`. Hasil: terdapat tepat **delapan** data dengan atribut `name` dan jenis input sesuai tabel di atas. Khusus `minat[]`, pengguna dapat memilih lebih dari satu pilihan (HTML dan CSS).
+
+### C.2. Menentukan Data yang Akan Disimpan ke Basis Data
+
+Data yang disimpan ke basis data dibatasi pada **delapan data yang dikirim melalui formulir Kontak**:
+
+1. `nama` (nama lengkap)
+2. `email`
+3. `semester`
+4. `tanggal` (tanggal kunjungan)
+5. `jenis_pesan`
+6. `minat` (topik yang diminati)
+7. `prodi` (program studi)
+8. `pesan`
+
+Informasi profil mahasiswa pada halaman (variabel `$nim`, `$namaMahasiswa`, `$programStudi`, `$semester`, `$ipk`, dan seterusnya di bagian *Tentang Saya*) **tidak** termasuk data formulir Kontak, sehingga tidak disimpan ke tabel. Setiap data formulir akan menjadi satu kolom pada satu tabel MySQL.
+
+**Pengujian:** Delapan data di atas dicocokkan dengan elemen formulir pada `index.php` (baris 208–262). Seluruhnya berasal dari elemen di dalam `<form id="contactForm">`, dan tidak ada variabel profil yang dikirim melalui formulir. Hasil: **sesuai**.
