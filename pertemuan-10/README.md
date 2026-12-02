@@ -421,3 +421,29 @@ Ekspor dilakukan pada basis data `db_pwd_2611500062` melalui tab **Export** deng
 | Format | **SQL** (struktur dan data disimpan sebagai perintah SQL) |
 
 **Pengujian:** Halaman Export menampilkan judul *Exporting tables from "db_pwd_2611500062" database*, opsi *Quick - display only the minimal options* terpilih, dan Format `SQL`. Hasil: **sesuai**.
+
+### G.2. Mengekspor Basis Data ke Format SQL
+
+Langkah:
+
+1. Pilih `db_pwd_2611500062` pada panel navigasi phpMyAdmin.
+2. Buka tab **Export**.
+3. Pilih metode **Quick** dan format **SQL**.
+4. Klik **Export**. phpMyAdmin mengirim berkas dengan nama `db_pwd_2611500062.sql` (header `Content-Disposition: attachment; filename="db_pwd_2611500062.sql"`).
+5. Berkas disimpan ke direktori `pertemuan-10/`.
+
+Struktur direktori setelah ekspor:
+
+```
+pertemuan-10/
+├── index.php
+├── fungsi.php
+├── script.js
+├── style.css
+├── README.md
+├── db_pwd_2611500062.sql
+└── img/
+    └── foto-profil.png
+```
+
+**Pengujian:** Berkas `pertemuan-10/db_pwd_2611500062.sql` ada dengan ukuran sekitar 2 KB, dan namanya sesuai pola `db_pwd_nim.sql`. Hasil: **berhasil**.
