@@ -190,3 +190,21 @@ Ditambahkan atribut `id` sebagai kunci utama untuk membedakan setiap baris data,
 Dengan `AUTO_INCREMENT`, nilai `id` bertambah otomatis (1, 2, 3, ...) setiap ada data baru, sehingga `id` tidak perlu diisi saat memasukkan data.
 
 **Pengujian:** Rancangan diperiksa: atribut `id` bertipe `INT`, ditetapkan sebagai `PRIMARY KEY`, dan memakai `AUTO_INCREMENT`. Hasil: **sesuai**.
+
+### D.4. Memeriksa Rancangan Struktur Tabel
+
+Rancangan akhir tabel `tbl_kontak_2611500062` terdiri atas **sembilan atribut**:
+
+| No. | Atribut | Tipe Data | Ketentuan |
+| --- | --- | --- | --- |
+| 1 | `id` | `INT` | `PRIMARY KEY`, `AUTO_INCREMENT` |
+| 2 | `nama` | `VARCHAR(50)` | - |
+| 3 | `email` | `VARCHAR(255)` | - |
+| 4 | `semester` | `TINYINT` | - |
+| 5 | `tanggal` | `DATE` | - |
+| 6 | `jenis_pesan` | `VARCHAR(20)` | - |
+| 7 | `minat` | `VARCHAR(50)` | - |
+| 8 | `prodi` | `VARCHAR(2)` | - |
+| 9 | `pesan` | `VARCHAR(300)` | - |
+
+**Pengujian:** Seluruh delapan data formulir P9 terwakili (atribut 2–9), tipe data sesuai karakteristik masing-masing, dan hanya `id` yang ditetapkan sebagai `PRIMARY KEY` dengan `AUTO_INCREMENT`. Hasil: **sesuai**.
