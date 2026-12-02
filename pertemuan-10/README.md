@@ -40,3 +40,28 @@ pertemuan-10/
 | 4 | Validasi JavaScript saat formulir dikirim kosong | Berhasil, muncul pesan *"Nama lengkap harus diisi 3 sampai 50 karakter."* |
 | 5 | Mengirim formulir dengan data contoh (Andi Pratama, andi@example.com, semester 2, 2026-11-15, pertanyaan, HTML + CSS, TI, pesan) | Berhasil, halaman dialihkan ke `index.php#contact` dan bagian *Data Formulir yang Dikirim* menampilkan seluruh data |
 | 6 | Artefak `pertemuan-09/` tidak diubah | Berhasil, tidak ada perubahan pada `pertemuan-09/` |
+
+### B.2. Struktur Direktori `pertemuan-10/` dan Persiapan Lingkungan MySQL
+
+Lingkungan pengembangan lokal menggunakan **Laragon**. Layanan dijalankan melalui tombol **Start All**.
+
+| Keterangan | Isi |
+| --- | --- |
+| Lokasi direktori proyek | `C:\laragon\www\2611500062-PWD-TI1A-2627-1\pertemuan-10\` |
+| Alamat aplikasi P10 | `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-10/index.php` |
+| Peladen web | Apache 2.4.69 |
+| PHP | 8.3.36 |
+| MySQL | 8.4.3 |
+
+**Cara menjalankan:**
+
+1. Buka Laragon, klik **Start All**.
+2. Buka `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-10/index.php` pada peramban.
+
+**Pengujian:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | Layanan Apache (`httpd`) berjalan | Berhasil, proses `httpd` aktif |
+| 2 | Layanan MySQL (`mysqld`) berjalan pada port 3306 | Berhasil, `SELECT VERSION();` menghasilkan `8.4.3` |
+| 3 | Aplikasi P10 diakses melalui `localhost` | Berhasil, status HTTP 200 |
