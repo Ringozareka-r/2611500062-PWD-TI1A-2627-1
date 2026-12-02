@@ -308,3 +308,15 @@ Pemeriksaan kegagalan cukup ditulis sekali di `koneksi.php`, tidak perlu diulang
 | 4 | Bagian halaman | `home`, `about`, `contact`, dan footer *© 2026 Ringo Zareka Ramadan [2611500062]* tampil |
 
 Hasil: **berhasil**. Koneksi berjalan dan eksekusi berlanjut setelah `require_once("koneksi.php")`.
+
+### E.5. Mendokumentasikan Hasil dan Perkembangan Tahap Integrasi
+
+| Perubahan | Keterangan |
+| --- | --- |
+| `index.php` | `session_start()` dimatikan, ditambah `require_once("koneksi.php");` setelah `fungsi.php` |
+| `index.html` (placeholder kosong) | Dihapus dari `pertemuan-11/` karena menutupi `index.php` |
+| `koneksi.php` | Tetap: `localhost` / `root` / `""` / `db_pwd_2611500062` |
+
+Alur pemuatan: `index.php` → `fungsi.php` → `koneksi.php` (koneksi dibuat dan diperiksa) → kode halaman.
+
+**Pengujian:** `index.php` memuat `koneksi.php`, halaman utama dapat diakses tanpa pesan gagal, dan seluruh commit tahap E sudah di-push ke GitHub. Hasil: **sesuai**.
