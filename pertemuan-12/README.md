@@ -190,3 +190,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 | Klik **Kirim** di peramban dengan data valid | Peramban berpindah ke `index.php#contact` lewat redirect |
 
 Hasil: **sesuai**.
+
+### D.3. Mengambil dan Menormalisasi Data Formulir
+
+Di dalam blok POST ditambahkan pengambilan 7 data teks dengan pola yang sama untuk `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `prodi`, dan `pesan`:
+
+```php
+// Mengambil data teks dari formulir.
+$nama = is_string($_POST["nama"] ?? null)
+	? trim($_POST["nama"])
+	: "";
+```
+
+- `?? null` memberi nilai pengganti jika elemen tidak dikirim.
+- `is_string()` memastikan nilainya teks. Jika penyerang mengirim larik (misalnya `nama[]=x`), nilainya menjadi `""`.
+- `trim()` membuang spasi di awal dan akhir.
+
+**Pengujian (hasil aktual):**
+
+| Masukan `$_POST["nama"]` | Hasil `$nama` |
+| --- | --- |
+| `"   Budi Santoso   "` (spasi di awal/akhir) | `"Budi Santoso"` |
+| `["a@b.c"]` (larik, bukan teks) | `""` |
+| tidak dikirim | `""` |
+
+Ekspresi diuji dengan PHP CLI menggunakan kode yang sama. Pengiriman POST berisi larik (`nama[]=x&email[]=y`) ke halaman tidak menghasilkan Warning/Fatal (HTTP 302). Bukti trim pada data tersimpan diperiksa lagi pada E.6. Hasil: **sesuai**.
