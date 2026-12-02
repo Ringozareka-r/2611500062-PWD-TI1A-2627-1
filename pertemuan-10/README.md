@@ -84,3 +84,24 @@ Langkah login:
 | 1 | Halaman `http://localhost/phpmyadmin/` dapat dibuka | Berhasil (setelah phpMyAdmin dipasang), status HTTP 200 |
 | 2 | Login dengan `root` dan password kosong | Berhasil, masuk ke halaman utama phpMyAdmin 5.2.3 |
 | 3 | phpMyAdmin terhubung dengan MySQL | Berhasil, panel *Database server* menampilkan `Server: localhost via TCP/IP`, `Server version: 8.4.3 - MySQL Community Server`, `User: root@localhost` |
+
+---
+
+## C. Analisis Kebutuhan Data Formulir Kontak
+
+### C.1. Mengidentifikasi Data Formulir Kontak P9
+
+Bagian formulir Kontak pada `pertemuan-10/index.php` (`<form id="contactForm" ... method="post">`) diperiksa. Atribut `name` pada setiap elemen menjadi nama data yang dikirimkan.
+
+| No. | Data | Atribut `name` | Jenis Input | Baris pada `index.php` |
+| --- | --- | --- | --- | --- |
+| 1 | Nama lengkap | `nama` | Text | 211 |
+| 2 | Email | `email` | Email | 216 |
+| 3 | Semester | `semester` | Number | 221 |
+| 4 | Tanggal kunjungan | `tanggal` | Date | 226 |
+| 5 | Jenis pesan | `jenis_pesan` | Radio (`pertanyaan`, `saran`) | 231, 233 |
+| 6 | Topik yang diminati | `minat[]` | Checkbox (`HTML`, `CSS`) | 239, 241 |
+| 7 | Program studi | `prodi` | Select (`SI`, `TI`) | 247 |
+| 8 | Pesan | `pesan` | Textarea | 256 |
+
+**Pengujian:** Kode formulir pada `index.php` diperiksa dengan pencarian atribut `name="..."`. Hasil: terdapat tepat **delapan** data dengan atribut `name` dan jenis input sesuai tabel di atas. Khusus `minat[]`, pengguna dapat memilih lebih dari satu pilihan (HTML dan CSS).
