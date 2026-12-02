@@ -275,3 +275,16 @@ require_once("koneksi.php");
 Bagian kode lain tetap seperti baseline.
 
 **Pengujian:** `php -l index.php` menghasilkan *No syntax errors detected*. Kedua berkas dimuat dengan `require_once()` dan nama berkasnya benar. Hasil: **sesuai**.
+
+### E.3. Memeriksa Ketersediaan Koneksi pada Halaman Utama
+
+Alur eksekusi:
+
+1. `index.php` baris 5 memuat `fungsi.php`.
+2. `index.php` baris 7 memuat `koneksi.php`, yang langsung menjalankan `mysqli_connect()`.
+3. Jika gagal, `die()` di `koneksi.php` (baris 13–15) menghentikan seluruh proses, sehingga kode `index.php` setelahnya tidak dijalankan.
+4. Jika berhasil, eksekusi berlanjut dan `$koneksi` dapat dipakai `index.php`.
+
+Pemeriksaan kegagalan cukup ditulis sekali di `koneksi.php`, tidak perlu diulang di `index.php`.
+
+**Pengujian:** `require_once("koneksi.php")` (baris 7) berada sebelum kode yang membutuhkan `$koneksi`, dan pemeriksaan `if (!$koneksi)` hanya ada di `koneksi.php`. Hasil: **sesuai**.
