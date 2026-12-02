@@ -340,3 +340,19 @@ Data yang dimasukkan:
 Untuk Budi yang memilih HTML dan CSS, nilai `minat` diisi `HTML, CSS` sesuai C.3.
 
 **Pengujian:** phpMyAdmin menampilkan pesan *"2 rows inserted. Inserted row id: 2"* tanpa pesan kesalahan. Pada menu **Browse**, `id` terbentuk otomatis: Budi Santoso = `1`, Citra Lestari = `2`. Hasil: **berhasil**.
+
+### F.2. Mengenal Perintah SQL `INSERT` sebagai Alternatif
+
+`INSERT` termasuk **DML (Data Manipulation Language)** untuk menambahkan data ke tabel. Perintah berikut dijalankan melalui tab **SQL** pada tabel `tbl_kontak_2611500062`:
+
+```sql
+INSERT INTO tbl_kontak_2611500062
+    (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES
+    ('Andi', 'andi@example.com', 2, '2026-11-15',
+     'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.');
+```
+
+Atribut `id` tidak dicantumkan karena nilainya dibuat otomatis oleh `AUTO_INCREMENT`.
+
+**Pengujian:** Nama tabel benar, daftar atribut berisi 8 kolom, dan jumlah serta urutan nilai (8 nilai) sesuai urutan atribut. Setelah klik **Go**, phpMyAdmin menampilkan *"1 row inserted. Inserted row id: 3"*. Data Andi mendapat `id` = `3`. Hasil: **berhasil**.
