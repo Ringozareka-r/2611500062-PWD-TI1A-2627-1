@@ -142,3 +142,18 @@ Karena P10 hanya memakai satu tabel, beberapa pilihan disimpan dalam **satu kolo
 Ini penyederhanaan untuk kebutuhan pembelajaran, bukan bentuk normalisasi basis data yang ideal.
 
 **Pengujian:** Pada `index.php` baris 239 dan 241, kedua checkbox menggunakan `name="minat[]"` dengan nilai `value="HTML"` dan `value="CSS"`. Panjang teks terpanjang (`HTML, CSS`) adalah 9 karakter. Hasil: **sesuai**.
+
+---
+
+## D. Merancang Struktur Tabel MySQL
+
+### D.1. Menentukan Nama Basis Data dan Tabel
+
+Pola penamaan: `db_pwd_nim` dan `tbl_kontak_nim`, dengan `nim` diganti NIM saya (`2611500062`).
+
+| Keterangan | Nama |
+| --- | --- |
+| Nama basis data | `db_pwd_2611500062` |
+| Nama tabel | `tbl_kontak_2611500062` |
+
+**Pengujian:** Penulisan nama diperiksa: prefiks `db_pwd_` dan `tbl_kontak_` diikuti NIM `2611500062` (10 digit) tanpa spasi. Hasil: **sesuai pola**.
