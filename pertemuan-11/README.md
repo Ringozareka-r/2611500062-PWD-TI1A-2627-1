@@ -525,3 +525,40 @@ Perulangan dibungkus percabangan `if-else` dengan `count()`:
 | 7 | Memasukkan kembali data awal lewat tab **SQL** phpMyAdmin (`INSERT INTO ... VALUES (1,...),(2,...),(3,...)`) | phpMyAdmin: *"3 rows inserted."* Halaman kembali menampilkan 3 data, dan `AUTO_INCREMENT` = 4 |
 
 Hasil: **berhasil**. Data dari basis data tampil dengan benar, dan kondisi tanpa data ditangani.
+
+---
+
+## H. Mengekspor Basis Data dan Tabel Praktikum
+
+### H.1. Mengekspor Basis Data melalui phpMyAdmin
+
+Langkah: buka `http://localhost/phpmyadmin`, pilih `db_pwd_2611500062`, buka tab **Export**, pilih metode **Quick** dan format **SQL**, lalu klik **Export**. phpMyAdmin mengirim berkas `db_pwd_2611500062.sql` (header `Content-Disposition: attachment; filename="db_pwd_2611500062.sql"`).
+
+### H.2. Memeriksa dan Menempatkan Berkas Ekspor
+
+Berkas hasil ekspor menimpa `pertemuan-11/db_pwd_2611500062.sql`. Struktur akhir:
+
+```
+pertemuan-11/
+├── index.php
+├── fungsi.php
+├── koneksi.php
+├── script.js
+├── style.css
+├── README.md
+├── db_pwd_2611500062.sql
+└── img/
+    └── foto-profil.png
+```
+
+**Pengujian:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | Perintah `CREATE TABLE tbl_kontak_2611500062` | Ada di baris 30, dengan 9 atribut |
+| 2 | Perintah `INSERT INTO` berisi data kontak | Ada di baris 46, dengan 3 data (Budi Santoso, Citra Lestari, Andi Pratama) |
+| 3 | Lokasi berkas | `pertemuan-11/db_pwd_2611500062.sql` |
+| 4 | Perbedaan dengan berkas baseline P10 | Hanya baris komentar `Generation Time`, karena data sudah dipulihkan persis seperti semula pada G.5 |
+| 5 | Uji impor ulang ke basis data sementara `tmp_cek_p11` | `CHECKSUM TABLE` sama dengan tabel asli (`16981302`). Basis data sementara kemudian dihapus |
+
+Hasil: **berhasil**.
