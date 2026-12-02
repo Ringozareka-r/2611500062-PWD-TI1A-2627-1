@@ -160,3 +160,33 @@ require_once("koneksi.php"); # P11
 `session_start()` yang dimatikan pada P11 diaktifkan kembali karena P12 memakai session untuk pesan kesalahan, pesan berhasil, dan old input setelah redirect.
 
 **Pengujian:** `session_start()` berada di baris 2, sebelum `require_once` dan sebelum keluaran HTML. `php -l` tidak menemukan galat. Respons halaman mengirim header `Set-Cookie: PHPSESSID=...`, artinya session aktif, dan tidak ada peringatan *headers already sent*. Hasil: **sesuai**.
+
+### D.2. Memahami Pengiriman Data Formulir Menggunakan POST
+
+Blok pemrosesan P9 (yang menyimpan `$_SESSION["form_data"]`) diganti dengan kerangka P12:
+
+```php
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+	// Pemrosesan data formulir dilakukan di dalam blok ini.
+
+	// Mengarahkan kembali browser ke halaman GET.
+	header("Location: index.php#contact");
+	exit;
+}
+```
+
+- `$_SERVER["REQUEST_METHOD"]` berisi metode HTTP permintaan.
+- `=== "POST"` memastikan pemrosesan hanya terjadi saat formulir dikirim.
+- `$errors` menampung pesan kesalahan validasi.
+
+**Pengujian:**
+
+| Permintaan | Hasil aktual |
+| --- | --- |
+| GET `/pertemuan-12/` (membuka halaman) | HTTP 200, halaman tampil penuh, blok POST tidak dijalankan |
+| POST ke `index.php` (`curl -X POST`) | HTTP **302 Found**, `Location: index.php#contact`, artinya blok POST dijalankan |
+| Klik **Kirim** di peramban dengan data valid | Peramban berpindah ke `index.php#contact` lewat redirect |
+
+Hasil: **sesuai**.
