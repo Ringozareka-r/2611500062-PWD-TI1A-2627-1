@@ -122,3 +122,23 @@ Data yang disimpan ke basis data dibatasi pada **delapan data yang dikirim melal
 Informasi profil mahasiswa pada halaman (variabel `$nim`, `$namaMahasiswa`, `$programStudi`, `$semester`, `$ipk`, dan seterusnya di bagian *Tentang Saya*) **tidak** termasuk data formulir Kontak, sehingga tidak disimpan ke tabel. Setiap data formulir akan menjadi satu kolom pada satu tabel MySQL.
 
 **Pengujian:** Delapan data di atas dicocokkan dengan elemen formulir pada `index.php` (baris 208–262). Seluruhnya berasal dari elemen di dalam `<form id="contactForm">`, dan tidak ada variabel profil yang dikirim melalui formulir. Hasil: **sesuai**.
+
+### C.3. Menangani Field `minat` yang Memiliki Beberapa Pilihan
+
+Pilihan topik menggunakan dua checkbox dengan `name="minat[]"`. Tanda `[]` membuat PHP menerima nilai dalam bentuk larik, misalnya:
+
+```php
+$minat = ["HTML", "CSS"];
+```
+
+Karena P10 hanya memakai satu tabel, beberapa pilihan disimpan dalam **satu kolom `minat`** sebagai teks yang dipisahkan koma dan spasi:
+
+| Pilihan Pengguna | Nilai yang Disimpan |
+| --- | --- |
+| HTML | `HTML` |
+| CSS | `CSS` |
+| HTML dan CSS | `HTML, CSS` |
+
+Ini penyederhanaan untuk kebutuhan pembelajaran, bukan bentuk normalisasi basis data yang ideal.
+
+**Pengujian:** Pada `index.php` baris 239 dan 241, kedua checkbox menggunakan `name="minat[]"` dengan nilai `value="HTML"` dan `value="CSS"`. Panjang teks terpanjang (`HTML, CSS`) adalah 9 karakter. Hasil: **sesuai**.
