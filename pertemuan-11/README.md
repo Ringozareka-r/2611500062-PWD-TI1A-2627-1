@@ -146,3 +146,16 @@ $database = "db_pwd_2611500062";
 ```
 
 **Pengujian:** Keempat parameter diperiksa. Nama basis data `db_pwd_2611500062` sama dengan basis data P10 (B.3), dan `php -l koneksi.php` menghasilkan *No syntax errors detected*. Hasil: **sesuai**.
+
+### D.3. Menggunakan `mysqli_report(MYSQLI_REPORT_OFF)`
+
+Ditambahkan setelah deklarasi parameter:
+
+```php
+// Membuat koneksi PHP dengan MySQL menggunakan MySQLi.
+mysqli_report(MYSQLI_REPORT_OFF);
+```
+
+Sejak PHP 8.1, MySQLi secara bawaan melempar *exception* saat terjadi kesalahan. `MYSQLI_REPORT_OFF` mematikan pelaporan otomatis tersebut, sehingga kegagalan diperiksa secara eksplisit dengan percabangan `if`.
+
+**Pengujian:** Nama fungsi `mysqli_report` dan konstanta `MYSQLI_REPORT_OFF` ditulis benar, karena konstanta dikenali PHP (`int(0)`), dan baris ini berada setelah deklarasi parameter. `php -l` tidak menemukan galat. Hasil: **sesuai**.
