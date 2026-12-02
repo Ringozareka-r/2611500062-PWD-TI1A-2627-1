@@ -260,3 +260,36 @@ Struktur diisi sesuai rancangan Bagian D:
 Saat memilih **PRIMARY** pada kolom `id`, phpMyAdmin menampilkan dialog *Add index* (Index name `PRIMARY`, kolom `id [int]`), lalu diklik **Go**. Pengaturan lain dibiarkan bawaan, kemudian diklik **Save**.
 
 **Pengujian:** Setelah **Save**, phpMyAdmin menampilkan halaman *Table structure* `tbl_kontak_2611500062` dengan **9 kolom**: `id int` (Extra: `AUTO_INCREMENT`), `nama varchar(50)`, `email varchar(255)`, `semester tinyint`, `tanggal date`, `jenis_pesan varchar(20)`, `minat varchar(50)`, `prodi varchar(2)`, `pesan varchar(300)`. Bagian *Indexes* menampilkan Keyname `PRIMARY`, Type `BTREE`, Unique `Yes`, Column `id`. Hasil: **berhasil**.
+
+### E.5. Mengenal Perintah DDL `CREATE DATABASE` dan `CREATE TABLE`
+
+Pembuatan basis data dan tabel pada E.2–E.4 dapat ditulis dengan perintah **DDL (Data Definition Language)**:
+
+```sql
+-- Membuat basis data
+CREATE DATABASE db_pwd_2611500062;
+
+-- Memilih basis data agar perintah berikutnya dijalankan di dalamnya
+USE db_pwd_2611500062;
+
+-- Membuat tabel beserta sembilan atributnya
+CREATE TABLE tbl_kontak_2611500062 (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nama VARCHAR(50),
+    email VARCHAR(255),
+    semester TINYINT,
+    tanggal DATE,
+    jenis_pesan VARCHAR(20),
+    minat VARCHAR(50),
+    prodi VARCHAR(2),
+    pesan VARCHAR(300)
+);
+```
+
+Pemahaman:
+
+- `CREATE DATABASE` sama dengan langkah E.2 (menu **Databases** > **Create**).
+- `USE` sama dengan memilih basis data pada panel navigasi phpMyAdmin.
+- `CREATE TABLE` sama dengan langkah E.3–E.4 (mengisi nama tabel, 9 kolom, tipe data, PRIMARY, dan A_I).
+
+**Pengujian:** Perintah `SHOW CREATE TABLE tbl_kontak_2611500062;` dijalankan untuk melihat DDL yang dibuat phpMyAdmin. Hasilnya memuat nama tabel, sembilan atribut, dan tipe data yang sama dengan perintah di atas, serta `PRIMARY KEY (id)` dan `AUTO_INCREMENT` pada `id`. Perbedaannya, phpMyAdmin menambahkan `NOT NULL` pada setiap kolom karena pilihan **Null** dibiarkan tidak dicentang (bawaan), serta `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`. Hasil: **sesuai**.
