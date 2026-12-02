@@ -562,3 +562,29 @@ pertemuan-11/
 | 5 | Uji impor ulang ke basis data sementara `tmp_cek_p11` | `CHECKSUM TABLE` sama dengan tabel asli (`16981302`). Basis data sementara kemudian dihapus |
 
 Hasil: **berhasil**.
+
+---
+
+## I. Penugasan Pertemuan 11 – Pengujian Hasil Akhir
+
+| No. | Ketentuan hasil akhir | Pemeriksaan aktual | Hasil |
+| --- | --- | --- | --- |
+| 1 | Koneksi PHP–MySQL dengan MySQLi melalui `koneksi.php` | `koneksi.php` memakai `mysqli_report(MYSQLI_REPORT_OFF)`, `mysqli_connect()`, dan `die()` saat gagal. Uji berhasil dan gagal sudah dilakukan (D.5–D.6) | Sesuai |
+| 2 | Pengambilan data dengan `SELECT` | `$sql = "SELECT * FROM tbl_kontak_2611500062"` dijalankan dengan `mysqli_query()`, dan kegagalan kueri ditangani (F.4) | Sesuai |
+| 3 | Pengolahan hasil dengan `mysqli_fetch_assoc()` dan larik | `while` mengisi `$dataKontak`, `var_dump` menunjukkan `array(3)` × `array(9)` (F.6) | Sesuai |
+| 4 | Penyajian data dengan `foreach` | Halaman menampilkan 3 `<section>` data kontak | Sesuai |
+| 5 | Pengamanan keluaran dengan `bersihkan()` | Seluruh atribut memakai `bersihkan()`, dan uji `<script>` tampil sebagai teks (G.3) | Sesuai |
+| 6 | Penanganan data kosong | Tabel dikosongkan, lalu muncul *"Belum ada data kontak yang tersimpan."* (G.5) | Sesuai |
+| 7 | Pemeriksaan sintaks | `php -l` untuk `index.php`, `koneksi.php`, `fungsi.php`: *No syntax errors detected* | Sesuai |
+| 8 | Halaman akhir tanpa galat | `/pertemuan-11/` HTTP 200, tanpa Warning/Fatal/Notice. Kiriman formulir (POST) dialihkan `302` ke `index.php#contact` tanpa galat | Sesuai |
+| 9 | Berkas sementara dibersihkan | `uji_koneksi.php` tidak ada, dan `var_dump()` dijadikan komentar | Sesuai |
+| 10 | Artefak P10 tidak berubah | `git diff` pada `pertemuan-10/` sejak awal P11 kosong | Sesuai |
+| 11 | Git/GitHub bertahap | Setiap subbagian di-commit dan di-push ke `origin/main` | Sesuai |
+
+### Cara Menjalankan
+
+1. Jalankan Laragon, klik **Start All**.
+2. Pastikan basis data `db_pwd_2611500062` ada di phpMyAdmin. Jika belum, buat basis data tersebut lalu **Import** `pertemuan-11/db_pwd_2611500062.sql`.
+3. Buka `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-11/`, lalu lihat bagian **Kontak > Data Kontak dari Basis Data**.
+
+Catatan batas P11: formulir Kontak belum menyimpan data ke basis data (operasi `INSERT` dari PHP dibahas pada pertemuan berikutnya).
