@@ -463,3 +463,26 @@ Berkas `db_pwd_2611500062.sql` dibuka dan diperiksa:
 Catatan: phpMyAdmin menulis `PRIMARY KEY` dan `AUTO_INCREMENT` sebagai perintah `ALTER TABLE` terpisah setelah data dimasukkan. Hasil akhirnya tetap sama dengan rancangan.
 
 **Pengujian tambahan (impor ulang):** Berkas SQL diimpor ke basis data sementara `tmp_cek_p10`. Perintah `CHECKSUM TABLE` menghasilkan nilai yang sama untuk tabel asli dan tabel hasil impor (`16981302`), dan `DESCRIBE` menunjukkan struktur yang sama. Basis data sementara kemudian dihapus. Artinya berkas ekspor lengkap dan dapat dipakai ulang. Hasil: **berhasil**.
+
+---
+
+## H. Penugasan Pertemuan 10 – Pengujian Hasil Akhir
+
+| No. | Ketentuan hasil akhir | Pemeriksaan aktual | Hasil |
+| --- | --- | --- | --- |
+| 1 | Analisis kebutuhan data berdasarkan formulir Kontak P9 | Bagian C: 8 data formulir teridentifikasi, `minat[]` direpresentasikan sebagai teks dipisah koma | Sesuai |
+| 2 | Satu tabel MySQL dengan sembilan atribut | `information_schema.COLUMNS` untuk `tbl_kontak_2611500062` = **9 kolom**, `id` PRIMARY KEY + AUTO_INCREMENT | Sesuai |
+| 3 | Data awal dimasukkan dan diperiksa | `SELECT COUNT(*)` = **3 data**, dimasukkan lewat Insert (2) dan SQL `INSERT` (1), diperiksa lewat Browse dan diperbaiki lewat Edit | Sesuai |
+| 4 | Ekspor struktur dan data ke `db_pwd_2611500062.sql` | Berkas ada di `pertemuan-10/`, memuat `CREATE TABLE` dan `INSERT INTO`, dan lolos uji impor ulang | Sesuai |
+| 5 | Dokumentasi proses, cara menjalankan, dan hasil pengujian aktual | README ini (Bagian B–H) | Sesuai |
+| 6 | Git/GitHub dikelola bertahap | Setiap subbagian di-commit dan di-push ke GitHub secara terpisah | Sesuai |
+| 7 | Artefak P9 tidak berubah | `git diff` pada `pertemuan-09/` sejak awal P10 kosong | Sesuai |
+| 8 | Aplikasi P10 tetap berjalan | `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-10/index.php` status HTTP 200 | Sesuai |
+
+### Cara Menjalankan / Memulihkan Basis Data
+
+1. Jalankan Laragon, klik **Start All**.
+2. Buka `http://localhost/phpmyadmin/`, login `root` tanpa password.
+3. Jika basis data belum ada, buat basis data `db_pwd_2611500062`, pilih basis data tersebut, buka tab **Import**, pilih berkas `pertemuan-10/db_pwd_2611500062.sql`, lalu klik **Import**.
+4. Buka tabel `tbl_kontak_2611500062` pada tab **Browse** untuk melihat data.
+5. Aplikasi web P10 dibuka di `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-10/index.php`. Pada P10, formulir belum terhubung ke MySQL; integrasi PHP–MySQL dibahas pada pertemuan berikutnya.
