@@ -321,3 +321,22 @@ Hasil `DESCRIBE`:
 ```
 
 **Pengujian:** Tab **Structure** dan `DESCRIBE` sama-sama menunjukkan **9 atribut** dengan tipe data dan panjang karakter sesuai rancangan D.4. Atribut `id` memiliki Key `PRI` dan Extra `auto_increment`. Tidak ditemukan ketidaksesuaian, sehingga tidak ada perbaikan. Hasil: **sesuai**.
+
+---
+
+## F. Memasukkan dan Memeriksa Data Awal
+
+### F.1. Memasukkan Data Menggunakan Fasilitas Insert
+
+Langkah: pilih `db_pwd_2611500062` > `tbl_kontak_2611500062` > tab **Insert**, isi atribut `nama` sampai `pesan`, biarkan `id` kosong, lalu klik **Go**. Dua baris diisi sekaligus pada formulir Insert (opsi *Ignore* pada baris kedua dinonaktifkan).
+
+Data yang dimasukkan:
+
+| nama | email | semester | tanggal | jenis_pesan | minat | prodi | pesan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Budi Santoso | budi@example.com | 3 | 2026-11-20 | saran | HTML, CSS | SI | Mohon tambahkan contoh latihan CSS. |
+| Citra Lestari | citra@example.com | 1 | 2026-11-22 | pertanyaan | CSS | TI | Bagaimana cara membuat tata letak responsif? |
+
+Untuk Budi yang memilih HTML dan CSS, nilai `minat` diisi `HTML, CSS` sesuai C.3.
+
+**Pengujian:** phpMyAdmin menampilkan pesan *"2 rows inserted. Inserted row id: 2"* tanpa pesan kesalahan. Pada menu **Browse**, `id` terbentuk otomatis: Budi Santoso = `1`, Citra Lestari = `2`. Hasil: **berhasil**.
