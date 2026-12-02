@@ -201,3 +201,25 @@ echo "Koneksi ke basis data berhasil.";
 Berkas dibuka di `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-11/uji_koneksi.php` dengan Apache dan MySQL aktif.
 
 **Pengujian:** Halaman menampilkan **"Koneksi ke basis data berhasil."** Setelah pengujian, `uji_koneksi.php` **dihapus** sehingga tidak menjadi bagian artefak akhir (tidak ikut di-commit). Hasil: **berhasil**.
+
+### D.6. Menguji Penanganan Kegagalan Koneksi
+
+Nilai `$database` pada `koneksi.php` diubah sementara menjadi:
+
+```php
+$database = "db_tidak_tersedia";
+```
+
+lalu `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-11/koneksi.php` dibuka.
+
+**Hasil aktual saat gagal:**
+
+```
+Warning: mysqli_connect(): (HY000/1049): Unknown database 'db_tidak_tersedia' in ...\pertemuan-11\koneksi.php on line 10
+Koneksi ke basis data gagal.
+```
+
+- Pesan **"Koneksi ke basis data gagal."** muncul sesuai kode `die()`, dan proses PHP berhenti.
+- Baris *Warning* berasal dari PHP sendiri karena `display_errors` aktif di lingkungan pengembangan Laragon. `MYSQLI_REPORT_OFF` hanya mematikan *exception* MySQLi, bukan peringatan PHP. Kode error `1049` menunjukkan basis data tidak ditemukan.
+
+**Pemulihan:** `$database` dikembalikan menjadi `db_pwd_2611500062`, lalu `koneksi.php` diakses lagi. Hasilnya halaman kosong (0 byte, HTTP 200) tanpa pesan gagal, artinya koneksi berhasil. Hasil: **berhasil**.
