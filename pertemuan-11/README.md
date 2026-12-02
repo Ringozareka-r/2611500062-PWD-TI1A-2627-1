@@ -223,3 +223,17 @@ Koneksi ke basis data gagal.
 - Baris *Warning* berasal dari PHP sendiri karena `display_errors` aktif di lingkungan pengembangan Laragon. `MYSQLI_REPORT_OFF` hanya mematikan *exception* MySQLi, bukan peringatan PHP. Kode error `1049` menunjukkan basis data tidak ditemukan.
 
 **Pemulihan:** `$database` dikembalikan menjadi `db_pwd_2611500062`, lalu `koneksi.php` diakses lagi. Hasilnya halaman kosong (0 byte, HTTP 200) tanpa pesan gagal, artinya koneksi berhasil. Hasil: **berhasil**.
+
+### D.7. Mendokumentasikan Hasil dan Perkembangan Tahap Koneksi
+
+Ringkasan tahap koneksi:
+
+| Tahap | Hasil aktual |
+| --- | --- |
+| Pembuatan `koneksi.php` (D.1) | Berkas dibuat sejajar `index.php` |
+| Parameter (D.2) | `localhost` / `root` / `""` / `db_pwd_2611500062` |
+| Implementasi MySQLi (D.3–D.4) | `mysqli_report(MYSQLI_REPORT_OFF)`, `mysqli_connect()`, `if (!$koneksi) die(...)` |
+| Uji berhasil (D.5) | *"Koneksi ke basis data berhasil."* |
+| Uji gagal (D.6) | *"Koneksi ke basis data gagal."* (disertai Warning PHP 1049) |
+
+**Pengujian:** `koneksi.php` berisi kode akhir dengan `$database = "db_pwd_2611500062"`, `uji_koneksi.php` sudah tidak ada di direktori, dan riwayat commit D.1–D.6 sudah di-push ke GitHub (`origin/main`). Hasil: **sesuai**.
