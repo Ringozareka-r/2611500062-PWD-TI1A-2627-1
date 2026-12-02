@@ -58,3 +58,28 @@ Sama seperti temuan P11, direktori `pertemuan-12/` awalnya berisi placeholder `i
 | 2 | Alamat folder sebelum placeholder dihapus | HTTP 200, 0 byte (halaman kosong) |
 | 3 | Alamat folder setelah placeholder dihapus | HTTP 200, `<title>Profil Mahasiswa</title>` tampil |
 | 4 | Kelengkapan berkas sesuai struktur di atas | Lengkap |
+
+### B.3. Memeriksa Ketersediaan Basis Data dan Tabel Kontak
+
+Pemeriksaan dilakukan melalui phpMyAdmin (`root`, tanpa password).
+
+| No. | Atribut | Tipe Data | Ketentuan |
+| --- | --- | --- | --- |
+| 1 | `id` | int | PRIMARY KEY, AUTO_INCREMENT |
+| 2 | `nama` | varchar(50) | - |
+| 3 | `email` | varchar(255) | - |
+| 4 | `semester` | tinyint | - |
+| 5 | `tanggal` | date | - |
+| 6 | `jenis_pesan` | varchar(20) | - |
+| 7 | `minat` | varchar(50) | - |
+| 8 | `prodi` | varchar(2) | - |
+| 9 | `pesan` | varchar(300) | - |
+
+**Pengujian:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | Basis data `db_pwd_2611500062` dan tabel `tbl_kontak_2611500062` tersedia | Berhasil |
+| 2 | Tab **Structure**: 9 kolom sesuai tabel di atas | Sesuai |
+| 3 | `id` memiliki indeks `PRIMARY` (BTREE) dan Extra `AUTO_INCREMENT` | Sesuai. Nilai `AUTO_INCREMENT` berikutnya = 4 |
+| 4 | Tab **Browse** menampilkan data | Berhasil, 3 data (Budi Santoso, Citra Lestari, Andi Pratama) |
