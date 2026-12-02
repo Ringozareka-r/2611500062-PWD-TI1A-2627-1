@@ -368,3 +368,41 @@ Tabel `tbl_kontak_2611500062` dibuka pada tab **Browse**. phpMyAdmin menampilkan
 | 3 | Andi | andi@example.com | 2 | 2026-11-15 | pertanyaan | HTML, CSS | TI | Saya ingin belajar pemrograman web. |
 
 **Pengujian:** Data pada tab Browse sama dengan data yang dimasukkan pada F.1 (id 1–2) dan F.2 (id 3). Nilai `id` terbentuk otomatis berurutan 1, 2, 3, dan kolom `minat` tampil sebagai teks (`HTML, CSS` dan `CSS`). Tidak ada data yang hilang atau berubah. Hasil: **sesuai**.
+
+### F.4. Memeriksa Kesesuaian Data dan Memperbaiki Ketidaksesuaian
+
+Seluruh data diperiksa terhadap ketentuan atribut dan formulir P9. Selain pemeriksaan visual pada tab Browse, dijalankan query pemeriksaan (1 = sesuai):
+
+```sql
+SELECT id,
+  CHAR_LENGTH(nama) BETWEEN 3 AND 50              AS nama_ok,
+  email REGEXP '^[^@ ]+@[^@ ]+\.[^@ ]+$'         AS email_ok,
+  semester BETWEEN 1 AND 14                        AS smt_ok,
+  tanggal IS NOT NULL                              AS tgl_ok,
+  jenis_pesan IN ('pertanyaan','saran')            AS jp_ok,
+  minat IN ('HTML','CSS','HTML, CSS')              AS minat_ok,
+  prodi IN ('SI','TI')                             AS prodi_ok,
+  CHAR_LENGTH(pesan) BETWEEN 1 AND 300             AS pesan_ok
+FROM tbl_kontak_2611500062;
+```
+
+Hasil: semua kolom bernilai `1` untuk `id` 1, 2, dan 3.
+
+| Ketentuan | Hasil |
+| --- | --- |
+| `nama` berisi nama pengguna (3–50 karakter) | Sesuai |
+| `email` berisi alamat email | Sesuai |
+| `semester` berisi nomor semester (1–14) | Sesuai (3, 1, 2) |
+| `tanggal` berformat tanggal | Sesuai (`YYYY-MM-DD`) |
+| `jenis_pesan` berisi `pertanyaan` atau `saran` | Sesuai |
+| `minat` berisi `HTML`, `CSS`, atau `HTML, CSS` | Sesuai |
+| `prodi` berisi `SI` atau `TI` | Sesuai |
+| `pesan` maksimal 300 karakter | Sesuai |
+
+**Perbaikan:** Data `id` = 3 hanya berisi nama panggilan `Andi`, padahal label formulir meminta *Nama Lengkap*. Data diperbaiki melalui fasilitas **Edit** pada tab Browse, nilai `nama` diubah menjadi `Andi Pratama`, lalu diklik **Go**. phpMyAdmin menjalankan:
+
+```sql
+UPDATE `tbl_kontak_2611500062` SET `nama` = 'Andi Pratama' WHERE `tbl_kontak_2611500062`.`id` = 3;
+```
+
+**Pengujian:** phpMyAdmin menampilkan *"1 row affected."*, dan tab Browse menampilkan `id` 3 dengan nama `Andi Pratama`. Data lain tidak berubah. Hasil: **berhasil**.
