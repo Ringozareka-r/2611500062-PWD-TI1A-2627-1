@@ -493,3 +493,22 @@ Baris kedua &lt;script&gt;alert(1)&lt;/script&gt;</p>
 ```
 
 Tag HTML tampil sebagai teks (tidak dijalankan), tidak ada `<script>` mentah di keluaran, dan pergantian baris tampil sebagai `<br />`. Seluruh 9 atribut dari 4 baris tampil. Baris uji kemudian dihapus (`DELETE ... WHERE id=4`, `AUTO_INCREMENT` dikembalikan ke 4), sehingga tabel kembali berisi 3 data awal. Hasil: **berhasil**.
+
+### G.4. Menangani Kondisi Ketika Data Tidak Tersedia
+
+Perulangan dibungkus percabangan `if-else` dengan `count()`:
+
+```php
+<?php if (count($dataKontak) > 0): ?>
+	<!-- Perulangan foreach untuk menampilkan data kontak. -->
+	<?php foreach ($dataKontak as $data): ?>
+		<section> ... </section>
+	<?php endforeach; ?>
+<?php else: ?>
+	<p>Belum ada data kontak yang tersimpan.</p>
+<?php endif; ?>
+```
+
+`foreach` hanya dijalankan jika `$dataKontak` berisi data. Jika kosong, halaman menampilkan pesan *"Belum ada data kontak yang tersimpan."*
+
+**Pengujian:** `php -l index.php` menghasilkan *No syntax errors detected*. Pengujian tampilan dengan dan tanpa data dilakukan pada G.5. Hasil: **sesuai**.
