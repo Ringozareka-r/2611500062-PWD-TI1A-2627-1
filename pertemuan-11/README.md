@@ -358,3 +358,23 @@ $hasil = mysqli_query($koneksi, $sql);
 `mysqli_query()` menerima koneksi (`$koneksi` dari `koneksi.php`) dan perintah SQL (`$sql`). Untuk `SELECT` yang berhasil, hasilnya berupa objek `mysqli_result` yang disimpan di `$hasil`. Jika gagal, nilainya `false`.
 
 **Pengujian:** `mysqli_query()` memakai `$koneksi` dan `$sql` yang sudah didefinisikan sebelumnya. `php -l` tidak menemukan galat, dan halaman tetap tampil (HTTP 200) tanpa Warning atau Fatal error. Hasil: **sesuai**.
+
+### F.4. Memeriksa dan Menguji Keberhasilan Kueri `SELECT`
+
+Ditambahkan setelah `mysqli_query()`:
+
+```php
+// P11: Memeriksa keberhasilan kueri SELECT.
+if (!$hasil) {
+	die("Kueri SELECT gagal dijalankan.");
+}
+```
+
+**Pengujian:**
+
+| Kondisi | Langkah | Hasil aktual |
+| --- | --- | --- |
+| Kueri gagal | `$sql` diubah sementara menjadi `SELECT * FROM tbl_tabel_tidak_tersedia`, lalu `/pertemuan-11/` dibuka | Halaman hanya menampilkan **"Kueri SELECT gagal dijalankan."** (tanpa Warning, karena `MYSQLI_REPORT_OFF` membuat `mysqli_query()` mengembalikan `false`) |
+| Kueri berhasil | Nama tabel dikembalikan menjadi `tbl_kontak_2611500062` | Halaman *Profil Mahasiswa* tampil normal (HTTP 200), tanpa pesan gagal |
+
+Hasil: **berhasil**.
