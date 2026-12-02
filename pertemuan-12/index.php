@@ -164,6 +164,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 				$prodi,
 				$pesan
 			);
+
+			// Menjalankan kueri INSERT.
+			if (mysqli_stmt_execute($stmt)) {
+				$_SESSION["status_validasi"] =
+					"Data berhasil disimpan ke database.";
+
+				unset($_SESSION["form_errors"]);
+				unset($_SESSION["old_input"]);
+			} else {
+				$_SESSION["form_errors"] = [
+					"Data gagal disimpan ke database."
+				];
+
+				$_SESSION["old_input"] = $oldInput;
+				unset($_SESSION["status_validasi"]);
+			}
 		} else {
 			$_SESSION["form_errors"] = [
 				"Kueri penyimpanan data gagal disiapkan."

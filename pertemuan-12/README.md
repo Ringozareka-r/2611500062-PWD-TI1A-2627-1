@@ -380,3 +380,32 @@ mysqli_stmt_bind_param(
 | 8 | pesan | `$pesan` | `s` |
 
 **Pengujian:** String tipe `"ssisssss"` panjangnya 8, sama dengan 8 variabel dan 8 placeholder. Karakter ke-3 adalah `i` untuk semester, dan urutan variabel sama dengan urutan kolom INSERT. POST data valid menghasilkan HTTP 302 tanpa Warning/ArgumentCountError (jumlah tipe dan variabel cocok). Hasil: **sesuai**.
+
+### E.4. Menjalankan Kueri Menggunakan `mysqli_stmt_execute()`
+
+Setelah `mysqli_stmt_bind_param()`:
+
+```php
+// Menjalankan kueri INSERT.
+if (mysqli_stmt_execute($stmt)) {
+	$_SESSION["status_validasi"] =
+		"Data berhasil disimpan ke database.";
+
+	unset($_SESSION["form_errors"]);
+	unset($_SESSION["old_input"]);
+} else {
+	$_SESSION["form_errors"] = [
+		"Data gagal disimpan ke database."
+	];
+
+	$_SESSION["old_input"] = $oldInput;
+	unset($_SESSION["status_validasi"]);
+}
+```
+
+| Hasil eksekusi | Penanganan session |
+| --- | --- |
+| Berhasil (`true`) | Pesan berhasil disimpan, error dan old input dihapus |
+| Gagal (`false`) | Pesan gagal disimpan, old input dipertahankan, status berhasil dihapus |
+
+**Pengujian:** Hasil `mysqli_stmt_execute()` diperiksa dengan `if`, dan kedua cabang memiliki penanganan session sesuai tabel di atas. `php -l` tidak menemukan galat. Pengujian penyimpanan nyata dilakukan pada E.6 setelah statement ditutup (E.5). Hasil: **sesuai**.
