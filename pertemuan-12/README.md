@@ -215,3 +215,32 @@ $nama = is_string($_POST["nama"] ?? null)
 | tidak dikirim | `""` |
 
 Ekspresi diuji dengan PHP CLI menggunakan kode yang sama. Pengiriman POST berisi larik (`nama[]=x&email[]=y`) ke halaman tidak menghasilkan Warning/Fatal (HTTP 302). Bukti trim pada data tersimpan diperiksa lagi pada E.6. Hasil: **sesuai**.
+
+### D.4. Menerapkan Validasi Sisi Peladen
+
+Setelah pengambilan data, ditambahkan 7 aturan validasi. Setiap pelanggaran menambahkan pesan ke `$errors`:
+
+| Data | Aturan | Kode utama | Pesan |
+| --- | --- | --- | --- |
+| `nama` | 3–50 karakter | `strlen($nama) < 3 \|\| strlen($nama) > 50` | Nama harus diisi 3 sampai 50 karakter. |
+| `email` | format email | `filter_var($email, FILTER_VALIDATE_EMAIL)` | Alamat email tidak valid. |
+| `semester` | bilangan bulat 1–14 | `filter_var($semesterForm, FILTER_VALIDATE_INT)`, hasilnya disimpan di `$semesterValid` | Semester harus berupa angka 1 sampai 14. |
+| `tanggal` | format `YYYY-MM-DD` dan tanggal nyata | `preg_match('/^\d{4}-\d{2}-\d{2}$/')` + `checkdate()` | Tanggal kunjungan tidak valid. |
+| `jenis_pesan` | `pertanyaan` / `saran` | `in_array(..., true)` | Jenis pesan tidak valid. |
+| `prodi` | `SI` / `TI` | `in_array(..., true)` | Program studi tidak valid. |
+| `pesan` | wajib, maks. 300 | `$pesan === "" \|\| strlen($pesan) > 300` | Pesan harus diisi dan maksimal 300 karakter. |
+
+**Pengujian (hasil aktual):** Potongan kode validasi dari `index.php` dijalankan dengan PHP CLI memakai satu data valid sebagai dasar, lalu satu nilai diubah per kasus:
+
+| Kasus | Hasil `$errors` |
+| --- | --- |
+| Semua valid (Dewi Anggraini, dewi@example.com, 4, 2026-12-02, saran, SI, "Halo") | *(tidak ada error)* |
+| nama `Ab` / nama 51 karakter | Nama harus diisi 3 sampai 50 karakter. |
+| email `dewi@` | Alamat email tidak valid. |
+| semester `0` / `15` / `2.5` | Semester harus berupa angka 1 sampai 14. |
+| tanggal `2026-02-30` (tidak ada) / `02-12-2026` (format salah) | Tanggal kunjungan tidak valid. |
+| jenis_pesan `keluhan` | Jenis pesan tidak valid. |
+| prodi `MI` | Program studi tidak valid. |
+| pesan hanya spasi (jadi kosong setelah `trim`) / 301 karakter | Pesan harus diisi dan maksimal 300 karakter. |
+
+Pengujian melalui halaman web (POST) dilakukan pada D.6. Hasil: **sesuai**.
