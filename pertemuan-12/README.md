@@ -141,3 +141,22 @@ Delapan `?` adalah placeholder untuk 8 nilai formulir. `id` tidak disertakan kar
 | `b` | Blob | Data biner |
 
 Urutan karakter tipe harus sama dengan urutan placeholder dan variabel. Untuk P12, tipenya `"ssisssss"` (semester = `i`, sisanya `s`).
+
+---
+
+## D. Menyiapkan Pemrosesan dan Validasi Data Formulir
+
+### D.1. Mengaktifkan Session pada Halaman Utama
+
+Bagian awal `index.php` diubah menjadi:
+
+```php
+<?php
+session_start(); # P12
+require_once("fungsi.php");
+require_once("koneksi.php"); # P11
+```
+
+`session_start()` yang dimatikan pada P11 diaktifkan kembali karena P12 memakai session untuk pesan kesalahan, pesan berhasil, dan old input setelah redirect.
+
+**Pengujian:** `session_start()` berada di baris 2, sebelum `require_once` dan sebelum keluaran HTML. `php -l` tidak menemukan galat. Respons halaman mengirim header `Set-Cookie: PHPSESSID=...`, artinya session aktif, dan tidak ada peringatan *headers already sent*. Hasil: **sesuai**.
