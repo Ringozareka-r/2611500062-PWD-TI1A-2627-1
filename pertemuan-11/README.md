@@ -512,3 +512,16 @@ Perulangan dibungkus percabangan `if-else` dengan `count()`:
 `foreach` hanya dijalankan jika `$dataKontak` berisi data. Jika kosong, halaman menampilkan pesan *"Belum ada data kontak yang tersimpan."*
 
 **Pengujian:** `php -l index.php` menghasilkan *No syntax errors detected*. Pengujian tampilan dengan dan tanpa data dilakukan pada G.5. Hasil: **sesuai**.
+
+### G.5. Menguji Penyajian Data dan Kondisi Ketika Tidak Ada Data Kontak
+
+| No. | Langkah | Hasil aktual |
+| --- | --- | --- |
+| 1 | Memastikan `tbl_kontak_2611500062` memiliki data | 3 data (id 1–3) |
+| 2–3 | Membuka `/pertemuan-11/` | Bagian **Data Kontak dari Basis Data** menampilkan 3 data: Budi Santoso, Citra Lestari, Andi Pratama |
+| 4 | Memeriksa nilai setiap atribut | Semua 9 atribut sama dengan isi tabel (contoh: `id` 1, `budi@example.com`, semester 3, `2026-11-20`, `saran`, `HTML, CSS`, `SI`). Pesan dengan baris baru tampil sebagai `<br />` (diuji pada G.3) |
+| 5 | Mengosongkan tabel lewat phpMyAdmin (tab **SQL**: `TRUNCATE TABLE tbl_kontak_2611500062;`), struktur tidak dihapus | `COUNT(*)` = 0, dan `DESCRIBE` masih menampilkan 9 kolom |
+| 6 | Membuka halaman lagi | Muncul **"Belum ada data kontak yang tersimpan."**, dengan 0 elemen `<section>` data |
+| 7 | Memasukkan kembali data awal lewat tab **SQL** phpMyAdmin (`INSERT INTO ... VALUES (1,...),(2,...),(3,...)`) | phpMyAdmin: *"3 rows inserted."* Halaman kembali menampilkan 3 data, dan `AUTO_INCREMENT` = 4 |
+
+Hasil: **berhasil**. Data dari basis data tampil dengan benar, dan kondisi tanpa data ditangani.
