@@ -83,3 +83,61 @@ Pemeriksaan dilakukan melalui phpMyAdmin (`root`, tanpa password).
 | 2 | Tab **Structure**: 9 kolom sesuai tabel di atas | Sesuai |
 | 3 | `id` memiliki indeks `PRIMARY` (BTREE) dan Extra `AUTO_INCREMENT` | Sesuai. Nilai `AUTO_INCREMENT` berikutnya = 4 |
 | 4 | Tab **Browse** menampilkan data | Berhasil, 3 data (Budi Santoso, Citra Lestari, Andi Pratama) |
+
+---
+
+## C. Memahami Konsep Operasi CREATE dan MySQLi Prepared Statement
+
+### C.1. Operasi CREATE dan Alur Penyimpanan Data
+
+CREATE adalah operasi untuk menambahkan *record* baru ke tabel. Alur pada P12:
+
+```
+Pengguna mengisi formulir ─POST─> PHP mengambil data ─> normalisasi (trim, is_string)
+  ─> validasi sisi peladen ──gagal──> simpan pesan error + old input ke session ─┐
+                           └─lolos──> INSERT dengan prepared statement ──────────┤
+                                                                                 ▼
+                    redirect (PRG) ke index.php#contact ─GET─> tampilkan pesan + data (READ)
+```
+
+Data tidak langsung disimpan hanya karena formulir dikirim. Data harus lolos validasi lebih dulu.
+
+### C.2. Risiko Injeksi SQL
+
+Kueri yang menggabungkan masukan pengguna secara langsung, misalnya:
+
+```php
+$sql = "INSERT INTO tbl_kontak_2611500062 (nama) VALUES ('$nama')";
+```
+
+berisiko **SQL injection**. Jika `$nama` berisi tanda kutip `'` atau potongan SQL, susunan kueri bisa berubah. Karena itu, masukan pengguna tidak digabungkan langsung ke teks SQL.
+
+### C.3. Peran MySQLi Prepared Statement
+
+| Fungsi | Kegunaan |
+| --- | --- |
+| `mysqli_prepare()` | Menyiapkan perintah SQL dengan placeholder |
+| `mysqli_stmt_bind_param()` | Mengikat nilai variabel ke placeholder |
+| `mysqli_stmt_execute()` | Menjalankan statement dengan nilai yang telah diikat |
+| `mysqli_stmt_close()` | Menutup statement |
+
+Struktur SQL dikirim terpisah dari nilai parameter, sehingga nilai masukan tidak pernah dianggap bagian dari perintah SQL.
+
+### C.4. Placeholder dan Binding Parameter
+
+```sql
+INSERT INTO tbl_kontak_2611500062
+(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+```
+
+Delapan `?` adalah placeholder untuk 8 nilai formulir. `id` tidak disertakan karena dibuat oleh `AUTO_INCREMENT`. Karakter tipe untuk `mysqli_stmt_bind_param()`:
+
+| Karakter | Tipe | Keterangan |
+| --- | --- | --- |
+| `i` | Integer | Bilangan bulat |
+| `d` | Double | Bilangan desimal |
+| `s` | String | Teks |
+| `b` | Blob | Data biner |
+
+Urutan karakter tipe harus sama dengan urutan placeholder dan variabel. Untuk P12, tipenya `"ssisssss"` (semester = `i`, sisanya `s`).
