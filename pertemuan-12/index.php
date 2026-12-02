@@ -151,7 +151,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$stmt = mysqli_prepare($koneksi, $sqlInsert);
 
 		if ($stmt) {
-			// Pengikatan parameter dan eksekusi statement.
+			// Mengikat nilai ke parameter kueri.
+			mysqli_stmt_bind_param(
+				$stmt,
+				"ssisssss",
+				$nama,
+				$email,
+				$semesterValid,
+				$tanggal,
+				$jenisPesan,
+				$minat,
+				$prodi,
+				$pesan
+			);
 		} else {
 			$_SESSION["form_errors"] = [
 				"Kueri penyimpanan data gagal disiapkan."

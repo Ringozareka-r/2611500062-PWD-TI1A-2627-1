@@ -347,3 +347,36 @@ if ($stmt) {
 | Nama tabel dikembalikan ke `tbl_kontak_2611500062` | Tidak ada pesan gagal. Statement berhasil disiapkan (belum dieksekusi, jumlah data tetap 3) |
 
 Hasil: **sesuai**.
+
+### E.3. Mengikat Parameter Menggunakan `mysqli_stmt_bind_param()`
+
+Di dalam `if ($stmt)`:
+
+```php
+// Mengikat nilai ke parameter kueri.
+mysqli_stmt_bind_param(
+	$stmt,
+	"ssisssss",
+	$nama,
+	$email,
+	$semesterValid,
+	$tanggal,
+	$jenisPesan,
+	$minat,
+	$prodi,
+	$pesan
+);
+```
+
+| Posisi | Kolom | Variabel | Tipe |
+| --- | --- | --- | --- |
+| 1 | nama | `$nama` | `s` |
+| 2 | email | `$email` | `s` |
+| 3 | semester | `$semesterValid` (hasil `FILTER_VALIDATE_INT`) | `i` |
+| 4 | tanggal | `$tanggal` | `s` |
+| 5 | jenis_pesan | `$jenisPesan` | `s` |
+| 6 | minat | `$minat` (hasil `implode`) | `s` |
+| 7 | prodi | `$prodi` | `s` |
+| 8 | pesan | `$pesan` | `s` |
+
+**Pengujian:** String tipe `"ssisssss"` panjangnya 8, sama dengan 8 variabel dan 8 placeholder. Karakter ke-3 adalah `i` untuk semester, dan urutan variabel sama dengan urutan kolom INSERT. POST data valid menghasilkan HTTP 302 tanpa Warning/ArgumentCountError (jumlah tipe dan variabel cocok). Hasil: **sesuai**.
