@@ -253,3 +253,25 @@ require_once("koneksi.php");
 Path `koneksi.php` relatif terhadap direktori berkas pemanggil (`pertemuan-11/`).
 
 **Pengujian:** Nama berkas `koneksi.php` sama persis dengan berkas yang ada di `pertemuan-11/` (huruf kecil, sejajar `index.php`). Hasil: **sesuai**.
+
+### E.2. Mengintegrasikan Koneksi pada `index.php`
+
+Bagian awal `pertemuan-11/index.php` diubah menjadi:
+
+```php
+<?php
+#dimatikan pada P11
+#session_start();
+
+require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
+#P11
+require_once("koneksi.php");
+```
+
+- `session_start()` dimatikan karena pada P11 hasil kontak akan diambil dari basis data, bukan dari session.
+- `fungsi.php` memuat fungsi `bersihkan()` dan `tebal()`.
+- `koneksi.php` membuat koneksi MySQL, sehingga `$koneksi` tersedia untuk kode berikutnya.
+
+Bagian kode lain tetap seperti baseline.
+
+**Pengujian:** `php -l index.php` menghasilkan *No syntax errors detected*. Kedua berkas dimuat dengan `require_once()` dan nama berkasnya benar. Hasil: **sesuai**.
