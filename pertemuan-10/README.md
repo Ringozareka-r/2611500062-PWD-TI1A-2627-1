@@ -406,3 +406,18 @@ UPDATE `tbl_kontak_2611500062` SET `nama` = 'Andi Pratama' WHERE `tbl_kontak_261
 ```
 
 **Pengujian:** phpMyAdmin menampilkan *"1 row affected."*, dan tab Browse menampilkan `id` 3 dengan nama `Andi Pratama`. Data lain tidak berubah. Hasil: **berhasil**.
+
+---
+
+## G. Mengekspor Struktur dan Data Basis Data
+
+### G.1. Menentukan Pengaturan Ekspor
+
+Ekspor dilakukan pada basis data `db_pwd_2611500062` melalui tab **Export** dengan pengaturan:
+
+| Pengaturan | Nilai |
+| --- | --- |
+| Export method | **Quick** (menampilkan opsi minimal, mengekspor seluruh tabel dengan pengaturan bawaan) |
+| Format | **SQL** (struktur dan data disimpan sebagai perintah SQL) |
+
+**Pengujian:** Halaman Export menampilkan judul *Exporting tables from "db_pwd_2611500062" database*, opsi *Quick - display only the minimal options* terpilih, dan Format `SQL`. Hasil: **sesuai**.
