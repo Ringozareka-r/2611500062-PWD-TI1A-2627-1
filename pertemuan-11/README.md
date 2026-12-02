@@ -121,3 +121,13 @@ Jika koneksi gagal, data tidak dapat diambil. Karena itu keberhasilan koneksi di
 | Database | Nama basis data | `db_pwd_2611500062` |
 
 Ketidaksesuaian salah satu parameter (misalnya nama basis data salah) menyebabkan koneksi gagal.
+
+---
+
+## D. Membuat dan Menguji Berkas Koneksi PHP-MySQL
+
+### D.1. Membuat Berkas `koneksi.php`
+
+Berkas baru `koneksi.php` dibuat di `pertemuan-11/`, sejajar dengan `index.php`. Berkas ini memisahkan konfigurasi dan proses koneksi dari halaman utama agar dapat dimuat ulang oleh berkas PHP lain.
+
+**Pengujian:** `pertemuan-11/koneksi.php` ada dan berada di direktori yang sama dengan `index.php`. Hasil: **berhasil**.
