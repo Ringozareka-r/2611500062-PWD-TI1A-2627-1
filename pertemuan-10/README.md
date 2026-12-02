@@ -178,3 +178,15 @@ Keterangan tipe data:
 - `DATE`: nilai tanggal.
 
 **Pengujian:** Nama kedelapan atribut dicocokkan dengan atribut `name` formulir (C.1) dan ukuran tipe data dicocokkan dengan batasan input (`maxlength`, `min`/`max`, nilai option/radio/checkbox). Hasil: **sesuai**.
+
+### D.3. Menentukan Primary Key dan AUTO_INCREMENT
+
+Ditambahkan atribut `id` sebagai kunci utama untuk membedakan setiap baris data, termasuk jika ada nama yang sama.
+
+| Atribut | Tipe Data | Ketentuan | Keterangan |
+| --- | --- | --- | --- |
+| `id` | `INT` | `PRIMARY KEY`, `AUTO_INCREMENT` | Identitas unik setiap data kontak |
+
+Dengan `AUTO_INCREMENT`, nilai `id` bertambah otomatis (1, 2, 3, ...) setiap ada data baru, sehingga `id` tidak perlu diisi saat memasukkan data.
+
+**Pengujian:** Rancangan diperiksa: atribut `id` bertipe `INT`, ditetapkan sebagai `PRIMARY KEY`, dan memakai `AUTO_INCREMENT`. Hasil: **sesuai**.
