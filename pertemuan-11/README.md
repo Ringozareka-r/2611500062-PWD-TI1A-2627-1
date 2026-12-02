@@ -320,3 +320,29 @@ Hasil: **berhasil**. Koneksi berjalan dan eksekusi berlanjut setelah `require_on
 Alur pemuatan: `index.php` → `fungsi.php` → `koneksi.php` (koneksi dibuat dan diperiksa) → kode halaman.
 
 **Pengujian:** `index.php` memuat `koneksi.php`, halaman utama dapat diakses tanpa pesan gagal, dan seluruh commit tahap E sudah di-push ke GitHub. Hasil: **sesuai**.
+
+---
+
+## F. Mengambil Data dari Basis Data Menggunakan Operasi READ
+
+### F.1. Mengenal Perintah SQL `SELECT`
+
+```sql
+SELECT * FROM tbl_kontak_2611500062;
+```
+
+- `SELECT` mengambil data.
+- `*` berarti seluruh kolom.
+- `FROM` menentukan tabel sumber data.
+- `tbl_kontak_2611500062` adalah tabel kontak saya.
+
+### F.2. Menentukan Kueri `SELECT` pada Tabel Kontak
+
+Ditambahkan pada `index.php` setelah `require_once("koneksi.php");`:
+
+```php
+// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
+$sql = "SELECT * FROM tbl_kontak_2611500062";
+```
+
+**Pengujian:** NIM pada nama tabel sudah diganti (`tbl_kontak_2611500062`). Tabel tersebut tersedia di `db_pwd_2611500062` (`SHOW TABLES LIKE 'tbl_kontak_2611500062'` mengembalikan 1 baris, sama dengan yang tampil di phpMyAdmin pada B.3). `php -l` tidak menemukan galat. Hasil: **sesuai**.
