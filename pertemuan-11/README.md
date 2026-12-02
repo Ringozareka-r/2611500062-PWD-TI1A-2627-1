@@ -28,3 +28,34 @@ Seluruh berkas aplikasi `pertemuan-10/` disalin ke `pertemuan-11/` sebagai basel
 | 5 | Validasi formulir saat dikirim kosong | Berhasil, muncul *"Nama lengkap harus diisi 3 sampai 50 karakter."* |
 | 6 | Mengirim formulir dengan data contoh | Berhasil, dialihkan ke `#contact` dan *Data Formulir yang Dikirim* menampilkan data |
 | 7 | Artefak `pertemuan-10/` tidak diubah | Berhasil |
+
+### B.2. Struktur Direktori `pertemuan-11/` dan Persiapan Lingkungan MySQL
+
+| Keterangan | Isi |
+| --- | --- |
+| Lokasi direktori proyek | `C:\laragon\www\2611500062-PWD-TI1A-2627-1\pertemuan-11\` |
+| Alamat aplikasi P11 | `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-11/` |
+| Lingkungan | Laragon (Apache 2.4.69, PHP 8.3.36, MySQL 8.4.3) |
+
+Struktur direktori yang direncanakan:
+
+```
+pertemuan-11/
+├── index.php              * dimodifikasi pada P11
+├── fungsi.php
+├── koneksi.php            * baru dibuat di P11
+├── script.js
+├── style.css
+├── README.md              * dokumentasi P11
+├── db_pwd_2611500062.sql  * ditimpa dengan hasil P11
+└── img/
+    └── foto-profil.png
+```
+
+**Pengujian:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | Layanan Apache (`httpd`) dan MySQL (`mysqld`) berjalan melalui Laragon | Berhasil, kedua proses aktif |
+| 2 | Aplikasi P11 diakses melalui `localhost` | Berhasil, status HTTP 200 |
+| 3 | Kelengkapan berkas baseline (`index.php`, `fungsi.php`, `script.js`, `style.css`, `README.md`, `db_pwd_2611500062.sql`, `img/foto-profil.png`) | Berhasil, lengkap. `koneksi.php` dibuat pada Bagian D |
