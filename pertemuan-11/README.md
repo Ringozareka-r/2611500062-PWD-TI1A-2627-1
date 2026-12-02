@@ -346,3 +346,15 @@ $sql = "SELECT * FROM tbl_kontak_2611500062";
 ```
 
 **Pengujian:** NIM pada nama tabel sudah diganti (`tbl_kontak_2611500062`). Tabel tersebut tersedia di `db_pwd_2611500062` (`SHOW TABLES LIKE 'tbl_kontak_2611500062'` mengembalikan 1 baris, sama dengan yang tampil di phpMyAdmin pada B.3). `php -l` tidak menemukan galat. Hasil: **sesuai**.
+
+### F.3. Menjalankan Kueri Menggunakan `mysqli_query()`
+
+Ditambahkan setelah deklarasi `$sql`:
+
+```php
+$hasil = mysqli_query($koneksi, $sql);
+```
+
+`mysqli_query()` menerima koneksi (`$koneksi` dari `koneksi.php`) dan perintah SQL (`$sql`). Untuk `SELECT` yang berhasil, hasilnya berupa objek `mysqli_result` yang disimpan di `$hasil`. Jika gagal, nilainya `false`.
+
+**Pengujian:** `mysqli_query()` memakai `$koneksi` dan `$sql` yang sudah didefinisikan sebelumnya. `php -l` tidak menemukan galat, dan halaman tetap tampil (HTTP 200) tanpa Warning atau Fatal error. Hasil: **sesuai**.
