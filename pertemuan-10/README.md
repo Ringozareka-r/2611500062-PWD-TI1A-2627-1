@@ -229,3 +229,14 @@ Langkah:
 4. Klik **Create**.
 
 **Pengujian:** Basis data `db_pwd_2611500062` muncul pada panel navigasi kiri dan daftar basis data, lalu phpMyAdmin menampilkan pesan *"No tables found in database."* (basis data masih kosong). Nama sesuai NIM `2611500062`. Hasil: **berhasil**.
+
+### E.3. Membuat Tabel `tbl_kontak_2611500062`
+
+Langkah:
+
+1. Pilih basis data `db_pwd_2611500062` pada panel navigasi.
+2. Pada **Create new table**, isi nama tabel `tbl_kontak_2611500062`.
+3. Isi **Number of columns** = `9`.
+4. Klik **Create**.
+
+**Pengujian:** Formulir pembuatan tabel tampil dengan *Table name* `tbl_kontak_2611500062` dan menyediakan **9 baris kolom** (Name, Type, Length/Values, Default, Collation, dan seterusnya) untuk diisi. Hasil: **berhasil**.
