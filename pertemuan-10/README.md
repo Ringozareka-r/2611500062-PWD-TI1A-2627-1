@@ -218,3 +218,14 @@ Rancangan akhir tabel `tbl_kontak_2611500062` terdiri atas **sembilan atribut**:
 Laragon dijalankan (Apache dan MySQL aktif), kemudian `http://localhost/phpmyadmin/` dibuka dan login dengan `root` tanpa password (lihat B.3).
 
 **Pengujian:** phpMyAdmin 5.2.3 terbuka dan menampilkan antarmuka pengelolaan basis data. Panel navigasi kiri menampilkan basis data bawaan `information_schema`, `mysql`, `performance_schema`, dan `sys`. Hasil: **berhasil**.
+
+### E.2. Membuat Basis Data `db_pwd_2611500062`
+
+Langkah:
+
+1. Pada phpMyAdmin, buka menu **Databases**.
+2. Isi nama basis data `db_pwd_2611500062`.
+3. Collation dibiarkan bawaan phpMyAdmin: `utf8mb4_0900_ai_ci`.
+4. Klik **Create**.
+
+**Pengujian:** Basis data `db_pwd_2611500062` muncul pada panel navigasi kiri dan daftar basis data, lalu phpMyAdmin menampilkan pesan *"No tables found in database."* (basis data masih kosong). Nama sesuai NIM `2611500062`. Hasil: **berhasil**.
