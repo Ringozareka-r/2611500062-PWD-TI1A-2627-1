@@ -131,3 +131,18 @@ Ketidaksesuaian salah satu parameter (misalnya nama basis data salah) menyebabka
 Berkas baru `koneksi.php` dibuat di `pertemuan-11/`, sejajar dengan `index.php`. Berkas ini memisahkan konfigurasi dan proses koneksi dari halaman utama agar dapat dimuat ulang oleh berkas PHP lain.
 
 **Pengujian:** `pertemuan-11/koneksi.php` ada dan berada di direktori yang sama dengan `index.php`. Hasil: **berhasil**.
+
+### D.2. Menentukan Parameter Koneksi
+
+Parameter koneksi ditulis di awal `koneksi.php`:
+
+```php
+<?php
+// Konfigurasi koneksi ke basis data MySQL.
+$host = "localhost";
+$user = "root";
+$password = "";
+$database = "db_pwd_2611500062";
+```
+
+**Pengujian:** Keempat parameter diperiksa. Nama basis data `db_pwd_2611500062` sama dengan basis data P10 (B.3), dan `php -l koneksi.php` menghasilkan *No syntax errors detected*. Hasil: **sesuai**.
