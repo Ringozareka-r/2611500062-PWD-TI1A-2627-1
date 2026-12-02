@@ -356,3 +356,15 @@ VALUES
 Atribut `id` tidak dicantumkan karena nilainya dibuat otomatis oleh `AUTO_INCREMENT`.
 
 **Pengujian:** Nama tabel benar, daftar atribut berisi 8 kolom, dan jumlah serta urutan nilai (8 nilai) sesuai urutan atribut. Setelah klik **Go**, phpMyAdmin menampilkan *"1 row inserted. Inserted row id: 3"*. Data Andi mendapat `id` = `3`. Hasil: **berhasil**.
+
+### F.3. Memeriksa Data Menggunakan Fasilitas Browse
+
+Tabel `tbl_kontak_2611500062` dibuka pada tab **Browse**. phpMyAdmin menampilkan *"Showing rows 0 - 2 (3 total)"*:
+
+| id | nama | email | semester | tanggal | jenis_pesan | minat | prodi | pesan |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Budi Santoso | budi@example.com | 3 | 2026-11-20 | saran | HTML, CSS | SI | Mohon tambahkan contoh latihan CSS. |
+| 2 | Citra Lestari | citra@example.com | 1 | 2026-11-22 | pertanyaan | CSS | TI | Bagaimana cara membuat tata letak responsif? |
+| 3 | Andi | andi@example.com | 2 | 2026-11-15 | pertanyaan | HTML, CSS | TI | Saya ingin belajar pemrograman web. |
+
+**Pengujian:** Data pada tab Browse sama dengan data yang dimasukkan pada F.1 (id 1–2) dan F.2 (id 3). Nilai `id` terbentuk otomatis berurutan 1, 2, 3, dan kolom `minat` tampil sebagai teks (`HTML, CSS` dan `CSS`). Tidak ada data yang hilang atau berubah. Hasil: **sesuai**.
