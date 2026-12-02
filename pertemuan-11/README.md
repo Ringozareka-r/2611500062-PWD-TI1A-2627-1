@@ -438,3 +438,28 @@ array(3) {
 | Tipe nilai | Semua nilai dikembalikan MySQLi sebagai `string`, termasuk `id` dan `semester` |
 
 Setelah diperiksa, kode `var_dump()` **dijadikan komentar** (`/* ... */`) sehingga tidak lagi tampil di halaman (jumlah `<pre>` pada keluaran = 0). Hasil: **sesuai**.
+
+---
+
+## G. Menampilkan Data Basis Data pada Halaman Web
+
+### G.1. Menggantikan Penyajian Data Session dengan Data Basis Data
+
+Pada P10, bagian hasil kontak menampilkan `$_SESSION["form_data"]` (blok `<?php if (isset($_SESSION["form_data"])): ?>` beserta `$labelMap`). Pada P11, seluruh blok tersebut **diganti** dengan penyajian data dari `$dataKontak`. Elemen `<article id="hasilKontak" class="submission-result" aria-live="polite">` dipertahankan sebagai wadah, dan judulnya diubah menjadi **Data Kontak dari Basis Data**.
+
+### G.2. Menampilkan Data Menggunakan Perulangan `foreach`
+
+```php
+<article id="hasilKontak" class="submission-result" aria-live="polite">
+	<h3>Data Kontak dari Basis Data</h3>
+	<?php foreach ($dataKontak as $data): ?>
+		<section>
+			<!-- Data kontak ditampilkan di sini. -->
+		</section>
+	<?php endforeach; ?>
+</article>
+```
+
+Setiap `$data` adalah satu baris data kontak dari basis data.
+
+**Pengujian:** `php -l` tidak menemukan galat. Keluaran halaman di dalam `#hasilKontak` berisi **3 elemen `<section>`**, sesuai 3 data di tabel. Bagian session P10 tidak lagi tampil. Hasil: **sesuai**.
