@@ -157,3 +157,24 @@ Pola penamaan: `db_pwd_nim` dan `tbl_kontak_nim`, dengan `nim` diganti NIM saya 
 | Nama tabel | `tbl_kontak_2611500062` |
 
 **Pengujian:** Penulisan nama diperiksa: prefiks `db_pwd_` dan `tbl_kontak_` diikuti NIM `2611500062` (10 digit) tanpa spasi. Hasil: **sesuai pola**.
+
+### D.2. Menentukan Atribut dan Tipe Data
+
+| No. | Atribut | Tipe Data | Keterangan | Dasar dari formulir P9 |
+| --- | --- | --- | --- | --- |
+| 1 | `nama` | `VARCHAR(50)` | Nama lengkap, maks. 50 karakter | `maxlength="50"` |
+| 2 | `email` | `VARCHAR(255)` | Alamat email | `type="email"` |
+| 3 | `semester` | `TINYINT` | Nomor semester | `min="1" max="14"` |
+| 4 | `tanggal` | `DATE` | Tanggal kunjungan | `type="date"` (format `YYYY-MM-DD`) |
+| 5 | `jenis_pesan` | `VARCHAR(20)` | `pertanyaan` atau `saran` | nilai radio terpanjang 10 karakter |
+| 6 | `minat` | `VARCHAR(50)` | Satu atau beberapa pilihan sebagai teks | nilai terpanjang `HTML, CSS` (9 karakter) |
+| 7 | `prodi` | `VARCHAR(2)` | Kode program studi `SI` atau `TI` | nilai option 2 karakter |
+| 8 | `pesan` | `VARCHAR(300)` | Isi pesan, maks. 300 karakter | `maxlength="300"` |
+
+Keterangan tipe data:
+
+- `VARCHAR(n)`: teks dengan panjang maksimal `n` karakter.
+- `TINYINT`: bilangan bulat kecil (−128 s.d. 127), cukup untuk semester 1–14.
+- `DATE`: nilai tanggal.
+
+**Pengujian:** Nama kedelapan atribut dicocokkan dengan atribut `name` formulir (C.1) dan ukuran tipe data dicocokkan dengan batasan input (`maxlength`, `min`/`max`, nilai option/radio/checkbox). Hasil: **sesuai**.
