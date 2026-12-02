@@ -240,3 +240,23 @@ Langkah:
 4. Klik **Create**.
 
 **Pengujian:** Formulir pembuatan tabel tampil dengan *Table name* `tbl_kontak_2611500062` dan menyediakan **9 baris kolom** (Name, Type, Length/Values, Default, Collation, dan seterusnya) untuk diisi. Hasil: **berhasil**.
+
+### E.4. Mengisi Struktur Sembilan Kolom
+
+Struktur diisi sesuai rancangan Bagian D:
+
+| No. | Name | Type | Length/Values | Index | A_I |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `id` | INT | - | PRIMARY | Dicentang |
+| 2 | `nama` | VARCHAR | 50 | - | Tidak dicentang |
+| 3 | `email` | VARCHAR | 255 | - | Tidak dicentang |
+| 4 | `semester` | TINYINT | - | - | Tidak dicentang |
+| 5 | `tanggal` | DATE | - | - | Tidak dicentang |
+| 6 | `jenis_pesan` | VARCHAR | 20 | - | Tidak dicentang |
+| 7 | `minat` | VARCHAR | 50 | - | Tidak dicentang |
+| 8 | `prodi` | VARCHAR | 2 | - | Tidak dicentang |
+| 9 | `pesan` | VARCHAR | 300 | - | Tidak dicentang |
+
+Saat memilih **PRIMARY** pada kolom `id`, phpMyAdmin menampilkan dialog *Add index* (Index name `PRIMARY`, kolom `id [int]`), lalu diklik **Go**. Pengaturan lain dibiarkan bawaan, kemudian diklik **Save**.
+
+**Pengujian:** Setelah **Save**, phpMyAdmin menampilkan halaman *Table structure* `tbl_kontak_2611500062` dengan **9 kolom**: `id int` (Extra: `AUTO_INCREMENT`), `nama varchar(50)`, `email varchar(255)`, `semester tinyint`, `tanggal date`, `jenis_pesan varchar(20)`, `minat varchar(50)`, `prodi varchar(2)`, `pesan varchar(300)`. Bagian *Indexes* menampilkan Keyname `PRIMARY`, Type `BTREE`, Unique `Yes`, Column `id`. Hasil: **berhasil**.
