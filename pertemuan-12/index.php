@@ -56,6 +56,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		? trim($_POST["pesan"])
 		: "";
 
+	// Mengambil data checkbox.
+	$minatInput = $_POST["minat"] ?? [];
+	$minatValid = [];
+
+	if (is_array($minatInput)) {
+		foreach ($minatInput as $pilihan) {
+			if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+				$minatValid[] = $pilihan;
+			}
+		}
+	}
+
 	// Validasi nama.
 	if (strlen($nama) < 3 || strlen($nama) > 50) {
 		$errors[] = "Nama harus diisi 3 sampai 50 karakter.";
@@ -95,6 +107,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Jenis pesan tidak valid.";
 	}
 
+	// Validasi topik yang diminati.
+	if (count($minatValid) === 0) {
+		$errors[] = "Pilih minimal satu topik yang diminati.";
+	}
+
 	// Validasi program studi.
 	if (!in_array($prodi, ["SI", "TI"], true)) {
 		$errors[] = "Program studi tidak valid.";
@@ -104,6 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	if ($pesan === "" || strlen($pesan) > 300) {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
+
+	// Menggabungkan pilihan minat menjadi satu teks.
+	$minat = implode(", ", $minatValid);
 
 	// Mengarahkan kembali browser ke halaman GET.
 	header("Location: index.php#contact");

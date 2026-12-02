@@ -244,3 +244,42 @@ Setelah pengambilan data, ditambahkan 7 aturan validasi. Setiap pelanggaran mena
 | pesan hanya spasi (jadi kosong setelah `trim`) / 301 karakter | Pesan harus diisi dan maksimal 300 karakter. |
 
 Pengujian melalui halaman web (POST) dilakukan pada D.6. Hasil: **sesuai**.
+
+### D.5. Mengolah Pilihan Checkbox dan Menyiapkan Nilai Data
+
+```php
+// Mengambil data checkbox.
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+
+if (is_array($minatInput)) {
+	foreach ($minatInput as $pilihan) {
+		if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+			$minatValid[] = $pilihan;
+		}
+	}
+}
+
+// Validasi topik yang diminati.
+if (count($minatValid) === 0) {
+	$errors[] = "Pilih minimal satu topik yang diminati.";
+}
+
+// Menggabungkan pilihan minat menjadi satu teks.
+$minat = implode(", ", $minatValid);
+```
+
+Hanya nilai `HTML` atau `CSS` yang diterima. Nilai lain dibuang, lalu pilihan yang valid digabung menjadi teks untuk kolom `minat` (sesuai representasi P10). Kode `implode()` akan dipindah ke cabang "lolos validasi" pada E.1.
+
+**Pengujian (hasil aktual):**
+
+| Pilihan dikirim | `$minatValid` | `$minat` / pesan |
+| --- | --- | --- |
+| `HTML` (satu topik) | `["HTML"]` | `"HTML"` |
+| `CSS` (satu topik) | `["CSS"]` | `"CSS"` |
+| `HTML` + `CSS` (dua topik) | `["HTML","CSS"]` | `"HTML, CSS"` |
+| tidak ada yang dipilih | `[]` | *Pilih minimal satu topik yang diminati.* |
+| `JS` (nilai asing) | `[]` | *Pilih minimal satu topik yang diminati.* |
+| `HTML`, `JS`, `["x"]`, `CSS` (campuran) | `["HTML","CSS"]` | `"HTML, CSS"` (nilai asing dan larik bersarang dibuang) |
+
+`php -l` tidak menemukan galat. Hasil: **sesuai**.
