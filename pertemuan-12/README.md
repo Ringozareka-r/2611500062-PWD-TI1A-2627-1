@@ -319,3 +319,31 @@ $sqlInsert = "INSERT INTO tbl_kontak_2611500062
 ```
 
 **Pengujian:** Nama tabel `tbl_kontak_2611500062` dan 8 kolom (`nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan`) sama dengan struktur di phpMyAdmin, tanpa `id` karena `AUTO_INCREMENT`. Ada **8 placeholder** `?` untuk 8 kolom. Kueri yang sama berhasil di-`PREPARE` langsung di MySQL (*prepare OK*), dan `php -l` tidak menemukan galat. Hasil: **sesuai**.
+
+### E.2. Menyiapkan Statement Menggunakan `mysqli_prepare()`
+
+```php
+$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+if ($stmt) {
+	// Pengikatan parameter dan eksekusi statement.
+} else {
+	$_SESSION["form_errors"] = [
+		"Kueri penyimpanan data gagal disiapkan."
+	];
+
+	$_SESSION["old_input"] = $oldInput;
+	unset($_SESSION["status_validasi"]);
+}
+```
+
+`mysqli_prepare()` memakai `$koneksi` (dari `koneksi.php`) dan `$sqlInsert`. Karena `MYSQLI_REPORT_OFF`, kegagalan menghasilkan `false` dan ditangani pada cabang `else`.
+
+**Pengujian (hasil aktual, POST data valid lalu GET):**
+
+| Kondisi | Hasil |
+| --- | --- |
+| Nama tabel di `$sqlInsert` diubah **sementara** menjadi `tbl_tidak_ada` | Halaman menampilkan *"Kueri penyimpanan data gagal disiapkan."* |
+| Nama tabel dikembalikan ke `tbl_kontak_2611500062` | Tidak ada pesan gagal. Statement berhasil disiapkan (belum dieksekusi, jumlah data tetap 3) |
+
+Hasil: **sesuai**.
