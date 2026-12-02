@@ -186,3 +186,18 @@ if (!$koneksi) {
 - `!$koneksi` bernilai benar jika koneksi gagal. `die()` lalu menghentikan proses PHP dan menampilkan pesan.
 
 **Pengujian:** Urutan kode diperiksa (parameter, `mysqli_report()`, `mysqli_connect()`, pemeriksaan `if (!$koneksi)`), dan `php -l koneksi.php` menghasilkan *No syntax errors detected*. Hasil: **sesuai**.
+
+### D.5. Memeriksa dan Menguji Keberhasilan Koneksi
+
+Karena `koneksi.php` tidak menampilkan apa pun saat berhasil, dibuat berkas sementara `uji_koneksi.php`:
+
+```php
+<?php
+require_once("koneksi.php");
+
+echo "Koneksi ke basis data berhasil.";
+```
+
+Berkas dibuka di `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-11/uji_koneksi.php` dengan Apache dan MySQL aktif.
+
+**Pengujian:** Halaman menampilkan **"Koneksi ke basis data berhasil."** Setelah pengujian, `uji_koneksi.php` **dihapus** sehingga tidak menjadi bagian artefak akhir (tidak ikut di-commit). Hasil: **berhasil**.
