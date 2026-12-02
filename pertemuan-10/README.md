@@ -447,3 +447,19 @@ pertemuan-10/
 ```
 
 **Pengujian:** Berkas `pertemuan-10/db_pwd_2611500062.sql` ada dengan ukuran sekitar 2 KB, dan namanya sesuai pola `db_pwd_nim.sql`. Hasil: **berhasil**.
+
+### G.3. Memeriksa Berkas Hasil Ekspor
+
+Berkas `db_pwd_2611500062.sql` dibuka dan diperiksa:
+
+| No. | Pemeriksaan | Lokasi pada berkas | Hasil |
+| --- | --- | --- | --- |
+| 1 | Perintah `CREATE TABLE` untuk `tbl_kontak_2611500062` | baris 30 | Ada, memuat 9 atribut: `id int`, `nama varchar(50)`, `email varchar(255)`, `semester tinyint`, `tanggal date`, `jenis_pesan varchar(20)`, `minat varchar(50)`, `prodi varchar(2)`, `pesan varchar(300)` |
+| 2 | Bagian `INSERT INTO` berisi data awal | baris 46–49 | Ada, 3 baris data (Budi Santoso, Citra Lestari, Andi Pratama) |
+| 3 | Kunci utama dan auto increment | baris 58–59 dan 68–69 | `ADD PRIMARY KEY (id)` dan `MODIFY id int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4` |
+| 4 | Nama tabel dan atribut cocok dengan struktur Bagian E | - | Sesuai |
+| 5 | Data cocok dengan tampilan Browse Bagian F (termasuk perbaikan `Andi Pratama`) | - | Sesuai |
+
+Catatan: phpMyAdmin menulis `PRIMARY KEY` dan `AUTO_INCREMENT` sebagai perintah `ALTER TABLE` terpisah setelah data dimasukkan. Hasil akhirnya tetap sama dengan rancangan.
+
+**Pengujian tambahan (impor ulang):** Berkas SQL diimpor ke basis data sementara `tmp_cek_p10`. Perintah `CHECKSUM TABLE` menghasilkan nilai yang sama untuk tabel asli dan tabel hasil impor (`16981302`), dan `DESCRIBE` menunjukkan struktur yang sama. Basis data sementara kemudian dihapus. Artinya berkas ekspor lengkap dan dapat dipakai ulang. Hasil: **berhasil**.
