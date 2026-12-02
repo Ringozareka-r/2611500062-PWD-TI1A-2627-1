@@ -59,3 +59,19 @@ pertemuan-11/
 | 1 | Layanan Apache (`httpd`) dan MySQL (`mysqld`) berjalan melalui Laragon | Berhasil, kedua proses aktif |
 | 2 | Aplikasi P11 diakses melalui `localhost` | Berhasil, status HTTP 200 |
 | 3 | Kelengkapan berkas baseline (`index.php`, `fungsi.php`, `script.js`, `style.css`, `README.md`, `db_pwd_2611500062.sql`, `img/foto-profil.png`) | Berhasil, lengkap. `koneksi.php` dibuat pada Bagian D |
+
+### B.3. Memeriksa Ketersediaan Basis Data dan Tabel Hasil P10
+
+Pemeriksaan dilakukan melalui phpMyAdmin (`http://localhost/phpmyadmin/`, login `root` tanpa password).
+
+**Pengujian:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | phpMyAdmin terhubung dengan MySQL | Berhasil |
+| 2 | Basis data `db_pwd_2611500062` ada pada panel navigasi | Berhasil |
+| 3 | Tabel `tbl_kontak_2611500062` tersedia | Berhasil |
+| 4 | Tab **Structure** menampilkan 9 atribut: `id int`, `nama varchar(50)`, `email varchar(255)`, `semester tinyint`, `tanggal date`, `jenis_pesan varchar(20)`, `minat varchar(50)`, `prodi varchar(2)`, `pesan varchar(300)` | Sesuai |
+| 5 | Tab **Browse** menampilkan data kontak | Berhasil, 3 data: `1` Budi Santoso, `2` Citra Lestari, `3` Andi Pratama |
+
+Karena basis data dan tabel sudah tersedia dari P10, impor ulang `db_pwd_2611500062.sql` tidak diperlukan.
