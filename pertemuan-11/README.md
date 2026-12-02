@@ -288,3 +288,23 @@ Alur eksekusi:
 Pemeriksaan kegagalan cukup ditulis sekali di `koneksi.php`, tidak perlu diulang di `index.php`.
 
 **Pengujian:** `require_once("koneksi.php")` (baris 7) berada sebelum kode yang membutuhkan `$koneksi`, dan pemeriksaan `if (!$koneksi)` hanya ada di `koneksi.php`. Hasil: **sesuai**.
+
+### E.4. Menguji Integrasi PHP dengan MySQL
+
+`koneksi.php` sudah memakai `db_pwd_2611500062`, lalu halaman utama dibuka di `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-11/`.
+
+**Galat yang ditemukan:** Percobaan pertama menampilkan **halaman kosong** (HTTP 200, `Content-Length: 0`).
+
+- **Penyebab:** di `pertemuan-11/` ada berkas placeholder `index.html` berukuran 0 byte (dari struktur awal repositori). Konfigurasi Apache Laragon `DirectoryIndex index.html index.php` mendahulukan `index.html`, sehingga `index.php` tidak pernah dijalankan saat alamat folder dibuka.
+- **Perbaikan:** placeholder kosong `pertemuan-11/index.html` dihapus (`git rm`). Struktur direktori P11 di modul memang tidak memuat `index.html`.
+
+**Pengujian setelah perbaikan:**
+
+| No. | Pemeriksaan | Hasil |
+| --- | --- | --- |
+| 1 | Respons alamat folder `/pertemuan-11/` | HTTP 200, `Content-Length: 5047`, `<title>Profil Mahasiswa</title>` |
+| 2 | Pesan *"Koneksi ke basis data gagal."* | Tidak muncul |
+| 3 | Pesan Warning/Fatal/Notice PHP | Tidak ada |
+| 4 | Bagian halaman | `home`, `about`, `contact`, dan footer *© 2026 Ringo Zareka Ramadan [2611500062]* tampil |
+
+Hasil: **berhasil**. Koneksi berjalan dan eksekusi berlanjut setelah `require_once("koneksi.php")`.
