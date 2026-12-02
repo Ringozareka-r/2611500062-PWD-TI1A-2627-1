@@ -378,3 +378,22 @@ if (!$hasil) {
 | Kueri berhasil | Nama tabel dikembalikan menjadi `tbl_kontak_2611500062` | Halaman *Profil Mahasiswa* tampil normal (HTTP 200), tanpa pesan gagal |
 
 Hasil: **berhasil**.
+
+### F.5. Mengambil Hasil Kueri Menggunakan `mysqli_fetch_assoc()`
+
+Ditambahkan setelah pemeriksaan kueri:
+
+```php
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+	$dataKontak[] = $baris;
+}
+```
+
+- `$dataKontak` adalah larik penampung seluruh data kontak.
+- `mysqli_fetch_assoc($hasil)` mengambil **satu baris** sebagai larik asosiatif (kunci = nama kolom). Nilainya `null` jika baris sudah habis.
+- `while` terus berulang selama masih ada baris.
+- `$dataKontak[] = $baris;` menambahkan setiap baris ke akhir larik.
+
+**Pengujian:** `php -l` tidak menemukan galat, dan halaman tetap tampil (HTTP 200) tanpa Warning atau Fatal error. Isi larik diamati pada F.6. Hasil: **sesuai**.
