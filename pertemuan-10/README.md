@@ -293,3 +293,31 @@ Pemahaman:
 - `CREATE TABLE` sama dengan langkah E.3–E.4 (mengisi nama tabel, 9 kolom, tipe data, PRIMARY, dan A_I).
 
 **Pengujian:** Perintah `SHOW CREATE TABLE tbl_kontak_2611500062;` dijalankan untuk melihat DDL yang dibuat phpMyAdmin. Hasilnya memuat nama tabel, sembilan atribut, dan tipe data yang sama dengan perintah di atas, serta `PRIMARY KEY (id)` dan `AUTO_INCREMENT` pada `id`. Perbedaannya, phpMyAdmin menambahkan `NOT NULL` pada setiap kolom karena pilihan **Null** dibiarkan tidak dicentang (bawaan), serta `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`. Hasil: **sesuai**.
+
+### E.6. Memeriksa Struktur Tabel dan Memperbaiki Ketidaksesuaian
+
+Struktur diperiksa melalui tab **Structure** pada phpMyAdmin dan perintah:
+
+```sql
+DESCRIBE tbl_kontak_2611500062;
+```
+
+Hasil `DESCRIBE`:
+
+```
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| id          | int          | NO   | PRI | NULL    | auto_increment |
+| nama        | varchar(50)  | NO   |     | NULL    |                |
+| email       | varchar(255) | NO   |     | NULL    |                |
+| semester    | tinyint      | NO   |     | NULL    |                |
+| tanggal     | date         | NO   |     | NULL    |                |
+| jenis_pesan | varchar(20)  | NO   |     | NULL    |                |
+| minat       | varchar(50)  | NO   |     | NULL    |                |
+| prodi       | varchar(2)   | NO   |     | NULL    |                |
+| pesan       | varchar(300) | NO   |     | NULL    |                |
++-------------+--------------+------+-----+---------+----------------+
+```
+
+**Pengujian:** Tab **Structure** dan `DESCRIBE` sama-sama menunjukkan **9 atribut** dengan tipe data dan panjang karakter sesuai rancangan D.4. Atribut `id` memiliki Key `PRI` dan Extra `auto_increment`. Tidak ditemukan ketidaksesuaian, sehingga tidak ada perbaikan. Hasil: **sesuai**.
