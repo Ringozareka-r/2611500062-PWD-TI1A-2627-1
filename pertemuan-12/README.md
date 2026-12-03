@@ -546,3 +546,19 @@ Data tidak valid yang dikirim: nama `Al`, email `salah-email`, semester `20`, ta
 Setelah pengujian, atribut dikembalikan ke `data-validation="contact"`.
 
 Hasil: PRG, flash message, old input value, dan pengamanan keluaran — **sesuai**.
+
+## G. Penugasan Pertemuan 12
+
+Ekspor basis data `db_pwd_2611500062.sql` diperbarui dengan `mysqldump` (Laragon, MySQL 8.4.3) setelah seluruh pengujian, sehingga memuat struktur `tbl_kontak_2611500062` dan 5 record (3 data P11 + 2 data hasil pengujian P12: `id` 4 dari E.6 dan `id` 5 dari F.6).
+
+| No | Ketentuan hasil akhir | Bagian | Status |
+| --- | --- | --- | --- |
+| 1 | Pemrosesan dan validasi data formulir dengan PHP metode `POST` | D.2–D.4 | Terpenuhi |
+| 2 | Normalisasi data dan pengolahan checkbox sebelum penyimpanan | D.3, D.5 | Terpenuhi |
+| 3 | Penyimpanan ke `tbl_kontak_2611500062` dengan MySQLi Prepared Statement | E.1–E.6 | Terpenuhi |
+| 4 | PRG, flash message, dan old input value | F.1–F.6 | Terpenuhi |
+| 5 | Pengamanan keluaran HTML dengan `htmlspecialchars()` | F.5 | Terpenuhi |
+| 6 | Penampilan data tersimpan melalui operasi READ | Artefak P11 (bagian "Data Kontak dari Basis Data") | Terpenuhi — record `id` 4 dan 5 tampil setelah redirect |
+| 7 | Dokumentasi README dan ekspor basis data terbaru | README ini, `db_pwd_2611500062.sql` | Terpenuhi |
+
+Artefak P11 di `pertemuan-11/` tidak diubah selama pengerjaan P12.
