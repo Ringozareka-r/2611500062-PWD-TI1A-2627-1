@@ -461,3 +461,88 @@ Hasil aktual:
 **Penanganan kegagalan INSERT:** Kegagalan `mysqli_stmt_execute()` tidak direproduksi, karena modul melarang mengubah struktur tabel atau menghapus data praktikum untuk memaksakannya. Yang dilakukan adalah **pemeriksaan kode**: cabang `else` dari `mysqli_stmt_execute()` menyimpan `["Data gagal disimpan ke database."]` ke `$_SESSION["form_errors"]`, menyimpan `$oldInput` ke `$_SESSION["old_input"]`, dan menghapus `$_SESSION["status_validasi"]`. Cabang `else` dari `if ($stmt)` menangani kegagalan persiapan dengan cara yang sama (pesan `Kueri penyimpanan data gagal disiapkan.`).
 
 Hasil: satu pengiriman valid menghasilkan satu record baru dengan nilai yang sesuai — **sesuai**. Penanganan kegagalan: **sesuai berdasarkan pemeriksaan kode** (bukan pengujian kegagalan nyata).
+
+## F. Menerapkan PRG, Flash Message, dan Old Input Value
+
+### F.1. Pola Post-Redirect-Get (PRG)
+
+Alur pada P12: formulir dikirim dengan `POST` → PHP memvalidasi dan menjalankan INSERT bila valid → hasil (pesan dan old input) disimpan ke session → peramban diarahkan kembali ke `index.php` dengan `GET` → halaman `GET` menampilkan hasil dari session. Dengan pola ini, memuat ulang halaman tidak mengirim ulang data `POST`.
+
+### F.2. Mengarahkan Permintaan POST ke Halaman GET
+
+Di akhir blok `if ($_SERVER["REQUEST_METHOD"] === "POST")`, sebelum keluaran HTML apa pun:
+
+```php
+// Mengarahkan kembali browser ke halaman GET.
+header("Location: index.php#contact");
+exit;
+```
+
+`exit` menghentikan eksekusi agar tidak ada keluaran setelah header pengalihan.
+
+### F.3. Flash Message Menggunakan Session
+
+| Kondisi | Session yang diisi |
+| --- | --- |
+| INSERT berhasil | `$_SESSION["status_validasi"] = "Data berhasil disimpan ke database."` |
+| Validasi gagal | `$_SESSION["form_errors"] = $errors` |
+| Persiapan / eksekusi INSERT gagal | `$_SESSION["form_errors"]` berisi pesan kegagalan |
+
+Setelah redirect, halaman `GET` mengambil lalu langsung menghapus data tersebut sehingga pesan hanya tampil satu kali:
+
+```php
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$oldInput = $_SESSION["old_input"] ?? [];
+
+unset($_SESSION["form_errors"]);
+unset($_SESSION["status_validasi"]);
+unset($_SESSION["old_input"]);
+```
+
+Pesan ditampilkan di atas formulir: daftar `.form-feedback-error` jika ada kesalahan, atau `.form-feedback-success` jika tidak ada kesalahan dan pesan berhasil tersedia.
+
+### F.4. Old Input Value
+
+`$_SESSION["old_input"] = $oldInput;` dipakai ketika validasi gagal, ketika `mysqli_prepare()` gagal, dan ketika `mysqli_stmt_execute()` gagal. Nilainya dipulihkan ke setiap elemen formulir:
+
+| Elemen | Cara pemulihan |
+| --- | --- |
+| `nama`, `email`, `semester`, `tanggal` | atribut `value="<?= htmlspecialchars($oldInput["..."] ?? "", ENT_QUOTES, "UTF-8") ?>"` |
+| radio `jenis_pesan` | `<?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>` (begitu pula `saran`) |
+| checkbox `minat[]` | `<?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?>` (begitu pula `CSS`) |
+| select `prodi` | `<?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>` (begitu pula `TI`) |
+| textarea `pesan` | isi textarea `<?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?>` |
+
+### F.5. Mengamankan Tampilan Nilai Masukan
+
+Nilai old input ditampilkan melalui `htmlspecialchars(..., ENT_QUOTES, "UTF-8")`, sedangkan pesan kesalahan/keberhasilan dan data hasil READ ditampilkan melalui `bersihkan()` dari `fungsi.php` (yang juga memakai `htmlspecialchars()`). Karakter `<`, `>`, `&`, `"`, dan `'` diubah menjadi entitas HTML sehingga tidak dieksekusi peramban.
+
+### F.6. Menguji PRG, Flash Message, dan Old Input
+
+Pengujian dilakukan pada `localhost` (Laragon).
+
+**1. Keberhasilan PRG dan flash message** (data valid: Eko Saputra, eko@example.com, semester 5, 2026-12-04, pertanyaan, CSS, SI):
+
+| Pemeriksaan | Hasil aktual |
+| --- | --- |
+| Setelah klik Kirim | Peramban kembali ke `index.php#contact`, tampil `Data berhasil disimpan ke database.` |
+| Formulir setelah berhasil | Kosong (old input dihapus) |
+| Tabel | Record baru `id` 5 sesuai data; jumlah record 4 → 5 |
+| Muat ulang halaman | Jenis navigasi `reload` (GET), tidak ada dialog kirim ulang, jumlah record tetap 5, pesan berhasil tidak tampil lagi |
+
+**2. Validasi dan old input** (atribut formulir diubah sementara menjadi `data-validation="nonaktif"` agar validasi JavaScript tidak menahan pengiriman):
+
+Data tidak valid yang dikirim: nama `Al`, email `salah-email`, semester `20`, tanggal 2026-12-05, jenis `saran`, minat `HTML`, prodi `TI`, pesan `Uji <b>tebal</b> & "kutip" <script>alert(1)</script>`.
+
+| Pemeriksaan | Hasil aktual |
+| --- | --- |
+| Pesan kesalahan | `Nama harus diisi 3 sampai 50 karakter.`, `Alamat email tidak valid.`, `Semester harus berupa angka 1 sampai 14.` |
+| Nilai teks/angka/tanggal | `Al`, `salah-email`, `20`, `2026-12-05` tampil kembali |
+| Radio / checkbox / select | `saran` tercentang, `HTML` tercentang (`CSS` tidak), prodi `TI` terpilih |
+| Textarea pesan | Teks tampil kembali apa adanya; di sumber HTML berbentuk `&lt;b&gt;...&lt;script&gt;`, tidak ada elemen `<b>`/`<script>` yang terbentuk |
+| Tabel | Tidak ada record baru (tetap 5) |
+
+Setelah pengujian, atribut dikembalikan ke `data-validation="contact"`.
+
+Hasil: PRG, flash message, old input value, dan pengamanan keluaran — **sesuai**.
