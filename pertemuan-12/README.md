@@ -409,3 +409,21 @@ if (mysqli_stmt_execute($stmt)) {
 | Gagal (`false`) | Pesan gagal disimpan, old input dipertahankan, status berhasil dihapus |
 
 **Pengujian:** Hasil `mysqli_stmt_execute()` diperiksa dengan `if`, dan kedua cabang memiliki penanganan session sesuai tabel di atas. `php -l` tidak menemukan galat. Pengujian penyimpanan nyata dilakukan pada E.6 setelah statement ditutup (E.5). Hasil: **sesuai**.
+
+### E.5. Memeriksa Hasil Eksekusi dan Menutup Statement
+
+Setelah blok `if (mysqli_stmt_execute($stmt)) { ... } else { ... }`, masih di dalam `if ($stmt)`:
+
+```php
+// Menutup statement setelah hasil eksekusi diperiksa.
+mysqli_stmt_close($stmt);
+```
+
+Urutan alur di dalam `if ($stmt)` sekarang:
+
+1. `mysqli_stmt_bind_param()` mengikat 8 nilai ke placeholder.
+2. `mysqli_stmt_execute()` menjalankan INSERT.
+3. Hasil eksekusi diperiksa (cabang berhasil / gagal mengisi session).
+4. `mysqli_stmt_close($stmt)` melepaskan sumber daya statement.
+
+**Pengujian:** `mysqli_stmt_close($stmt)` berada setelah pemeriksaan hasil eksekusi dan di dalam `if ($stmt)`, sehingga hanya dipanggil ketika statement berhasil disiapkan, dan tidak dipanggil sebelum kueri dijalankan. Cabang `else` (persiapan gagal) tidak memanggil `mysqli_stmt_close()` karena `$stmt` bernilai `false`. `php -l index.php` tidak menemukan galat sintaks. Hasil: **sesuai**.
