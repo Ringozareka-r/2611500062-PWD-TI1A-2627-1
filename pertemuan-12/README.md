@@ -427,3 +427,37 @@ Urutan alur di dalam `if ($stmt)` sekarang:
 4. `mysqli_stmt_close($stmt)` melepaskan sumber daya statement.
 
 **Pengujian:** `mysqli_stmt_close($stmt)` berada setelah pemeriksaan hasil eksekusi dan di dalam `if ($stmt)`, sehingga hanya dipanggil ketika statement berhasil disiapkan, dan tidak dipanggil sebelum kueri dijalankan. Cabang `else` (persiapan gagal) tidak memanggil `mysqli_stmt_close()` karena `$stmt` bernilai `false`. `php -l index.php` tidak menemukan galat sintaks. Hasil: **sesuai**.
+
+### E.6. Menguji Penyimpanan Data dan Penanganan Kegagalan INSERT
+
+Langkah pengujian:
+
+1. Apache dan MySQL dijalankan melalui Laragon (Start All).
+2. Halaman `http://localhost/2611500062-PWD-TI1A-2627-1/pertemuan-12/index.php` dibuka di peramban.
+3. Formulir diisi dengan data valid lalu dikirim.
+4. Tabel `tbl_kontak_2611500062` pada basis data `db_pwd_2611500062` diperiksa.
+
+Data uji yang dikirim:
+
+| Kolom | Nilai dikirim |
+| --- | --- |
+| nama | Dewi Anggraini |
+| email | dewi@example.com |
+| semester | 2 |
+| tanggal | 2026-12-03 |
+| jenis_pesan | saran |
+| minat | HTML, CSS (dua checkbox dicentang) |
+| prodi | TI |
+| pesan | Pengujian E.6 penyimpanan data P12. |
+
+Hasil aktual:
+
+| Pemeriksaan | Sebelum kirim | Sesudah kirim |
+| --- | --- | --- |
+| Jumlah record | 3 | 4 |
+| Record baru | - | `id` 4, seluruh kolom sama dengan data uji (minat tersimpan `HTML, CSS`, semester tersimpan sebagai angka `2`) |
+| Pesan di halaman | - | `Data berhasil disimpan ke database.` |
+
+**Penanganan kegagalan INSERT:** Kegagalan `mysqli_stmt_execute()` tidak direproduksi, karena modul melarang mengubah struktur tabel atau menghapus data praktikum untuk memaksakannya. Yang dilakukan adalah **pemeriksaan kode**: cabang `else` dari `mysqli_stmt_execute()` menyimpan `["Data gagal disimpan ke database."]` ke `$_SESSION["form_errors"]`, menyimpan `$oldInput` ke `$_SESSION["old_input"]`, dan menghapus `$_SESSION["status_validasi"]`. Cabang `else` dari `if ($stmt)` menangani kegagalan persiapan dengan cara yang sama (pesan `Kueri penyimpanan data gagal disiapkan.`).
+
+Hasil: satu pengiriman valid menghasilkan satu record baru dengan nilai yang sesuai — **sesuai**. Penanganan kegagalan: **sesuai berdasarkan pemeriksaan kode** (bukan pengujian kegagalan nyata).
