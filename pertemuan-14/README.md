@@ -8,6 +8,7 @@ Pada pertemuan 14, saya melakukan:
 4. Memeriksa basis data dan tabel `tbl_kontak_2611500062` (`id` primary key, AUTO_INCREMENT).
 5. Mempelajari alur UPDATE: POST, validasi, simpan, redirect (PRG), lalu dibaca lagi (READ).
 6. Memeriksa formulir: mode edit masih dicegah terkirim, mode tambah punya tombol Kirim dan Batal.
+7. Mengaktifkan pengiriman formulir edit dengan menghapus `onsubmit="return false;"`.
 
 ## Riwayat Commit
 
@@ -19,3 +20,4 @@ Pada pertemuan 14, saya melakukan:
 | `memeriksa kesiapan basis data dan tabel kontak P14` | README: hasil pemeriksaan basis data. |
 | `mendokumentasikan pemahaman alur UPDATE P14` | README: alur UPDATE. |
 | `memeriksa struktur formulir edit P14` | README: hasil pemeriksaan formulir. |
+| `mengaktifkan pengiriman formulir edit melalui POST` | `index.php`: `onsubmit` dihapus. |
