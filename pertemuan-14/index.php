@@ -473,7 +473,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				</p>
 			<?php endif; ?>
 
-			<!-- P13: Pengiriman formulir dicegah pada mode edit. -->
+			<!-- P14: Formulir disembunyikan jika diblokir. -->
+			<?php if (!$blokirForm): ?>
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
 				action="index.php" method="post" novalidate>
@@ -551,6 +552,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				<?php endif; ?>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
+			<?php endif; ?>
 
 			<!-- P13: Pesan hasil pemilihan data. -->
 			<?php if (isset($_GET["id"])): ?>

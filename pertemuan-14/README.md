@@ -38,6 +38,7 @@ Pada pertemuan 14, saya melakukan:
 34. Menguji ID `abc` dan `999`: pesan tampil tanpa tombol Simpan; POST dengan ID `abc` memblokir formulir.
 35. Memeriksa `aksi=tambah`, `aksi=update` dengan `id`, dan tanpa aksi jika record tidak ada.
 36. Memeriksa tombol Simpan Perubahan hanya ada jika record ditemukan.
+37. Menyembunyikan formulir saat diblokir (diuji sementara dengan `$blokirForm = true`, lalu dihapus).
 
 ## Riwayat Commit
 
@@ -79,3 +80,4 @@ Pada pertemuan 14, saya melakukan:
 | `menangani kondisi primary key dan record tidak ditemukan P14` | README: hasil uji ID tidak valid. |
 | `memastikan pemisahan aksi formulir tambah dan edit P14` | README: aksi tiap mode. |
 | `memastikan formulir edit berdasarkan record yang ditemukan P14` | README: tombol sesuai record. |
+| `mengatur penampilan formulir berdasarkan kondisi blokir P14` | `index.php`: `if (!$blokirForm)`. |
