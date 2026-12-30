@@ -35,6 +35,7 @@ Pada pertemuan 14, saya melakukan:
 31. Menambahkan `$hasOldInput` untuk tahu ada isian lama atau tidak.
 32. Isian terakhir diutamakan; kalau tidak ada, dipakai data dari database.
 33. Menguji semester `0`: seluruh isian edit tetap tampil.
+34. Menguji ID `abc` dan `999`: pesan tampil tanpa tombol Simpan; POST dengan ID `abc` memblokir formulir.
 
 ## Riwayat Commit
 
@@ -73,3 +74,4 @@ Pada pertemuan 14, saya melakukan:
 | `mengambil kembali nilai masukan dari session P14` | `index.php`: `$hasOldInput`. |
 | `menentukan sumber nilai formulir berdasarkan session P14` | `index.php`: `$nilaiForm` dan `$minatForm`. |
 | `mempertahankan nilai seluruh elemen formulir edit P14` | README: hasil uji isian lama. |
+| `menangani kondisi primary key dan record tidak ditemukan P14` | README: hasil uji ID tidak valid. |
