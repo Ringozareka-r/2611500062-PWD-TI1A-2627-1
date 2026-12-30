@@ -25,6 +25,7 @@ Pada pertemuan 14, saya melakukan:
 21. Menyiapkan statement UPDATE dengan `mysqli_prepare()`.
 22. Mengikat sembilan parameter bertipe `ssisssssi`.
 23. Menjalankan UPDATE dan menyimpan pesan berhasil atau gagal.
+24. Menangani kegagalan `mysqli_prepare()`; proses tambah data tetap ada.
 
 ## Riwayat Commit
 
@@ -53,3 +54,4 @@ Pada pertemuan 14, saya melakukan:
 | `menyiapkan statement UPDATE menggunakan mysqli_prepare` | `index.php`: `mysqli_prepare()`. |
 | `mengikat parameter kueri UPDATE P14` | `index.php`: `mysqli_stmt_bind_param()`. |
 | `menjalankan kueri UPDATE menggunakan mysqli P14` | `index.php`: eksekusi UPDATE. |
+| `menyelesaikan proses UPDATE dan penanganan kegagalan P14` | `index.php`: penanganan gagal disiapkan. |
