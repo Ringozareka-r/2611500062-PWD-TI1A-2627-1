@@ -8,6 +8,7 @@ Pada pertemuan 15, saya melakukan:
 4. Memeriksa basis data dan tabel `tbl_kontak_2611500062`.
 5. Mempelajari alur DELETE: konfirmasi, POST, validasi `id`, hapus, redirect.
 6. Menambahkan `hapus` ke daftar aksi formulir.
+7. Memvalidasi `id` untuk aksi `hapus` sebagai bilangan bulat minimal 1.
 
 ## Riwayat Commit
 
@@ -19,3 +20,4 @@ Pada pertemuan 15, saya melakukan:
 | `memeriksa kesiapan basis data dan tabel kontak P15` | README: hasil pemeriksaan basis data. |
 | `mendokumentasikan alur operasi DELETE P15` | README: alur DELETE. |
 | `menambahkan aksi DELETE pada pemrosesan POST` | `index.php`: aksi `hapus` diizinkan. |
+| `menambahkan validasi primary key DELETE` | `index.php`: validasi `$idHapus`. |
