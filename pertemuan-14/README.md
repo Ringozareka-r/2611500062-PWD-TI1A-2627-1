@@ -10,6 +10,7 @@ Pada pertemuan 14, saya melakukan:
 6. Memeriksa formulir: mode edit masih dicegah terkirim, mode tambah punya tombol Kirim dan Batal.
 7. Mengaktifkan pengiriman formulir edit dengan menghapus `onsubmit="return false;"`.
 8. Menambahkan input tersembunyi `aksi` (tambah/update) dan `id`.
+9. Membedakan tombol: tambah (Kirim, Batal), edit (Simpan Perubahan, tautan Batal).
 
 ## Riwayat Commit
 
@@ -23,3 +24,4 @@ Pada pertemuan 14, saya melakukan:
 | `memeriksa struktur formulir edit P14` | README: hasil pemeriksaan formulir. |
 | `mengaktifkan pengiriman formulir edit melalui POST` | `index.php`: `onsubmit` dihapus. |
 | `menambahkan aksi formulir dan primary key P14` | `index.php`: input tersembunyi `aksi` dan `id`. |
+| `membedakan tombol formulir tambah dan edit P14` | `index.php`: tombol Simpan Perubahan dan tautan Batal. |
