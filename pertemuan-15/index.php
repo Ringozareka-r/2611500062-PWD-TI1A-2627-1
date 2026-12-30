@@ -606,8 +606,16 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 						<section>
 							<!-- Data kontak ditampilkan di sini. -->
 							<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-							<!-- P13 -->
-							<p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+							<!-- P13/P15 -->
+							<div class="aksi-data">
+								<a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a>
+								<form action="index.php" method="post"
+									onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+									<input type="hidden" name="aksi" value="hapus" />
+									<input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" />
+									<button class="btn-delete" type="submit">Delete</button>
+								</form>
+							</div>
 							<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
 							<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
 							<p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>

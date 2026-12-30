@@ -11,6 +11,7 @@ Pada pertemuan 15, saya melakukan:
 7. Memvalidasi `id` untuk aksi `hapus` sebagai bilangan bulat minimal 1.
 8. Menghapus satu data dengan prepared statement dan memeriksa `mysqli_stmt_affected_rows()`.
 9. Menguji DELETE pada salinan database: ID valid terhapus, ID `999` dan `abc` ditolak dengan pesan.
+10. Menambahkan formulir Delete dengan `confirm()` dan CSS tombol. Uji Cancel (data tetap), OK (terhapus), dan muat ulang berhasil.
 
 ## Riwayat Commit
 
@@ -25,3 +26,4 @@ Pada pertemuan 15, saya melakukan:
 | `menambahkan validasi primary key DELETE` | `index.php`: validasi `$idHapus`. |
 | `menambahkan eksekusi DELETE dengan prepared statement` | `index.php`: kueri `DELETE`. |
 | `memeriksa penerapan PRG dan flash message DELETE` | README: PRG pada DELETE. |
+| `menambahkan formulir DELETE pada halaman READ` | `index.php` dan `style.css`: tombol Edit dan Delete. |
