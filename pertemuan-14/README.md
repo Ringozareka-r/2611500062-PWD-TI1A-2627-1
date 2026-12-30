@@ -26,6 +26,7 @@ Pada pertemuan 14, saya melakukan:
 22. Mengikat sembilan parameter bertipe `ssisssssi`.
 23. Menjalankan UPDATE dan menyimpan pesan berhasil atau gagal.
 24. Menangani kegagalan `mysqli_prepare()`; proses tambah data tetap ada.
+25. Memeriksa pola PRG: POST diproses, lalu `header()` dan `exit`.
 
 ## Riwayat Commit
 
@@ -55,3 +56,4 @@ Pada pertemuan 14, saya melakukan:
 | `mengikat parameter kueri UPDATE P14` | `index.php`: `mysqli_stmt_bind_param()`. |
 | `menjalankan kueri UPDATE menggunakan mysqli P14` | `index.php`: eksekusi UPDATE. |
 | `menyelesaikan proses UPDATE dan penanganan kegagalan P14` | `index.php`: penanganan gagal disiapkan. |
+| `mendokumentasikan konsep PRG pada P14` | README: pola PRG. |
