@@ -7,6 +7,7 @@ Pada pertemuan 14, saya melakukan:
 3. Menyalin proyek P13 ke folder `pertemuan-14` (tanpa README dan SQL).
 4. Memeriksa basis data dan tabel `tbl_kontak_2611500062` (`id` primary key, AUTO_INCREMENT).
 5. Mempelajari alur UPDATE: POST, validasi, simpan, redirect (PRG), lalu dibaca lagi (READ).
+6. Memeriksa formulir: mode edit masih dicegah terkirim, mode tambah punya tombol Kirim dan Batal.
 
 ## Riwayat Commit
 
@@ -17,3 +18,4 @@ Pada pertemuan 14, saya melakukan:
 | `menyiapkan direktori dan lingkungan pengembangan pertemuan-14` | Salinan kode P13 ke `pertemuan-14`. |
 | `memeriksa kesiapan basis data dan tabel kontak P14` | README: hasil pemeriksaan basis data. |
 | `mendokumentasikan pemahaman alur UPDATE P14` | README: alur UPDATE. |
+| `memeriksa struktur formulir edit P14` | README: hasil pemeriksaan formulir. |
