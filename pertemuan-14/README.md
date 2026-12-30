@@ -34,6 +34,7 @@ Pada pertemuan 14, saya melakukan:
 30. Memeriksa isian disimpan ke session pada setiap kondisi gagal.
 31. Menambahkan `$hasOldInput` untuk tahu ada isian lama atau tidak.
 32. Isian terakhir diutamakan; kalau tidak ada, dipakai data dari database.
+33. Menguji semester `0`: seluruh isian edit tetap tampil.
 
 ## Riwayat Commit
 
@@ -71,3 +72,4 @@ Pada pertemuan 14, saya melakukan:
 | `mempertahankan nilai masukan gagal UPDATE P14` | README: penyimpanan isian saat gagal. |
 | `mengambil kembali nilai masukan dari session P14` | `index.php`: `$hasOldInput`. |
 | `menentukan sumber nilai formulir berdasarkan session P14` | `index.php`: `$nilaiForm` dan `$minatForm`. |
+| `mempertahankan nilai seluruh elemen formulir edit P14` | README: hasil uji isian lama. |
