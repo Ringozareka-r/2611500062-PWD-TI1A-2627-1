@@ -22,6 +22,7 @@ Pada pertemuan 14, saya melakukan:
 18. Menyimpan kesalahan dan isian ke session; simpan data hanya jika tidak ada kesalahan.
 19. Memeriksa record ada di tabel sebelum diubah.
 20. Menyusun kueri `UPDATE` delapan kolom dengan `WHERE id = ?`.
+21. Menyiapkan statement UPDATE dengan `mysqli_prepare()`.
 
 ## Riwayat Commit
 
@@ -47,3 +48,4 @@ Pada pertemuan 14, saya melakukan:
 | `menambahkan penanganan kesalahan validasi P14` | `index.php`: cabang kesalahan, update, dan tambah. |
 | `menambahkan pemeriksaan keberadaan record untuk UPDATE P14` | `index.php`: `SELECT id` sebelum UPDATE. |
 | `menyusun kueri UPDATE tabel kontak P14` | `index.php`: kueri `UPDATE`. |
+| `menyiapkan statement UPDATE menggunakan mysqli_prepare` | `index.php`: `mysqli_prepare()`. |
