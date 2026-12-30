@@ -13,6 +13,7 @@ Pada pertemuan 14, saya melakukan:
 9. Membedakan tombol: tambah (Kirim, Batal), edit (Simpan Perubahan, tautan Batal).
 10. Memeriksa bahwa formulir hanya diproses saat metode permintaan `POST`.
 11. Menolak aksi selain `tambah` dan `update`.
+12. Memvalidasi `id` untuk aksi `update` sebagai bilangan bulat minimal 1.
 
 ## Riwayat Commit
 
@@ -29,3 +30,4 @@ Pada pertemuan 14, saya melakukan:
 | `membedakan tombol formulir tambah dan edit P14` | `index.php`: tombol Simpan Perubahan dan tautan Batal. |
 | `memeriksa metode permintaan formulir P14` | README: pemeriksaan metode POST. |
 | `menambahkan pemeriksaan aksi formulir P14` | `index.php`: pemeriksaan `$aksiForm`. |
+| `menambahkan validasi primary key untuk UPDATE P14` | `index.php`: validasi `id` dari POST. |
