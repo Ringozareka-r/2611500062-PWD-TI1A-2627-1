@@ -30,6 +30,7 @@ Pada pertemuan 14, saya melakukan:
 26. Jika UPDATE gagal, kembali ke `index.php?id=...#contact`.
 27. Memeriksa bahwa UPDATE gagal tetap membawa `id` yang sama.
 28. Memeriksa pesan berhasil dan pesan kesalahan tampil di atas formulir.
+29. Mengambil lalu menghapus session `blokir_form`.
 
 ## Riwayat Commit
 
@@ -63,3 +64,4 @@ Pada pertemuan 14, saya melakukan:
 | `menambahkan redirect PRG berdasarkan hasil UPDATE P14` | `index.php`: tujuan redirect. |
 | `mendokumentasikan pemertahanan konteks edit P14` | README: konteks edit. |
 | `memeriksa penampilan flash message P14` | README: pesan berhasil dan gagal. |
+| `menambahkan pengelolaan session untuk PRG P14` | `index.php`: `$blokirForm`. |
