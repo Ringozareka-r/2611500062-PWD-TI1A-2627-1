@@ -13,6 +13,7 @@ Pada pertemuan 15, saya melakukan:
 9. Menguji DELETE pada salinan database: ID valid terhapus, ID `999` dan `abc` ditolak dengan pesan.
 10. Menambahkan formulir Delete dengan `confirm()` dan CSS tombol. Uji Cancel (data tetap), OK (terhapus), dan muat ulang berhasil.
 11. Persiapan UAS (CRUD satu tabel, 100 menit): Laragon, localhost, Git, dan repositori GitHub sudah diperiksa.
+12. Mengekspor database setelah pengujian.
 
 ## Riwayat Commit
 
@@ -29,3 +30,4 @@ Pada pertemuan 15, saya melakukan:
 | `memeriksa penerapan PRG dan flash message DELETE` | README: PRG pada DELETE. |
 | `menambahkan formulir DELETE pada halaman READ` | `index.php` dan `style.css`: tombol Edit dan Delete. |
 | `mendokumentasikan persiapan UAS PWD` | README: persiapan UAS. |
+| `mengekspor basis data akhir P15` | `db_pwd_2611500062.sql` terbaru. |
