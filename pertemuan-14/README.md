@@ -21,6 +21,7 @@ Pada pertemuan 14, saya melakukan:
 17. Memastikan `$oldInput` memuat delapan isian formulir.
 18. Menyimpan kesalahan dan isian ke session; simpan data hanya jika tidak ada kesalahan.
 19. Memeriksa record ada di tabel sebelum diubah.
+20. Menyusun kueri `UPDATE` delapan kolom dengan `WHERE id = ?`.
 
 ## Riwayat Commit
 
@@ -45,3 +46,4 @@ Pada pertemuan 14, saya melakukan:
 | `menyusun nilai masukan formulir untuk P14` | README: isi larik `$oldInput`. |
 | `menambahkan penanganan kesalahan validasi P14` | `index.php`: cabang kesalahan, update, dan tambah. |
 | `menambahkan pemeriksaan keberadaan record untuk UPDATE P14` | `index.php`: `SELECT id` sebelum UPDATE. |
+| `menyusun kueri UPDATE tabel kontak P14` | `index.php`: kueri `UPDATE`. |
