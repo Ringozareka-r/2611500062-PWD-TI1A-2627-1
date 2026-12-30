@@ -82,6 +82,17 @@ if (isset($_GET["id"])) {
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
+	// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+	$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+	$idUpdate = null;
+
+	if (!in_array($aksiForm, ["tambah", "update"], true)) {
+		$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+		$_SESSION["blokir_form"] = true;
+		header("Location: index.php#contact");
+		exit;
+	}
+
 	// Mengambil data teks dari formulir.
 	$nama = is_string($_POST["nama"] ?? null)
 		? trim($_POST["nama"])

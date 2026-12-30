@@ -12,6 +12,7 @@ Pada pertemuan 14, saya melakukan:
 8. Menambahkan input tersembunyi `aksi` (tambah/update) dan `id`.
 9. Membedakan tombol: tambah (Kirim, Batal), edit (Simpan Perubahan, tautan Batal).
 10. Memeriksa bahwa formulir hanya diproses saat metode permintaan `POST`.
+11. Menolak aksi selain `tambah` dan `update`.
 
 ## Riwayat Commit
 
@@ -27,3 +28,4 @@ Pada pertemuan 14, saya melakukan:
 | `menambahkan aksi formulir dan primary key P14` | `index.php`: input tersembunyi `aksi` dan `id`. |
 | `membedakan tombol formulir tambah dan edit P14` | `index.php`: tombol Simpan Perubahan dan tautan Batal. |
 | `memeriksa metode permintaan formulir P14` | README: pemeriksaan metode POST. |
+| `menambahkan pemeriksaan aksi formulir P14` | `index.php`: pemeriksaan `$aksiForm`. |
