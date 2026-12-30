@@ -17,3 +17,4 @@ Pada pertemuan 13, saya melakukan:
 | --- | --- |
 | `menambahkan pemilihan data dan formulir edit P13` | Kode aplikasi, foto, ekspor database, dan README. |
 | `menyederhanakan README pertemuan 13` | `README.md`. |
+| `menghapus index.html kosong pada pertemuan 13` | `index.html` kosong dihapus agar alamat folder membuka `index.php`. |
