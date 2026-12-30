@@ -39,6 +39,7 @@ Pada pertemuan 14, saya melakukan:
 35. Memeriksa `aksi=tambah`, `aksi=update` dengan `id`, dan tanpa aksi jika record tidak ada.
 36. Memeriksa tombol Simpan Perubahan hanya ada jika record ditemukan.
 37. Menyembunyikan formulir saat diblokir (diuji sementara dengan `$blokirForm = true`, lalu dihapus).
+38. Mengubah pesan data ID 5 lewat aplikasi, lalu memastikan perubahan tampil di daftar data.
 
 ## Riwayat Commit
 
@@ -81,3 +82,4 @@ Pada pertemuan 14, saya melakukan:
 | `memastikan pemisahan aksi formulir tambah dan edit P14` | README: aksi tiap mode. |
 | `memastikan formulir edit berdasarkan record yang ditemukan P14` | README: tombol sesuai record. |
 | `mengatur penampilan formulir berdasarkan kondisi blokir P14` | `index.php`: `if (!$blokirForm)`. |
+| `memverifikasi hasil UPDATE melalui READ P14` | README: verifikasi UPDATE. |
