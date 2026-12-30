@@ -7,6 +7,7 @@ Pada pertemuan 15, saya melakukan:
 3. Menyalin proyek P14 ke folder `pertemuan-15` (tanpa README dan SQL).
 4. Memeriksa basis data dan tabel `tbl_kontak_2611500062`.
 5. Mempelajari alur DELETE: konfirmasi, POST, validasi `id`, hapus, redirect.
+6. Menambahkan `hapus` ke daftar aksi formulir.
 
 ## Riwayat Commit
 
@@ -17,3 +18,4 @@ Pada pertemuan 15, saya melakukan:
 | `menyiapkan direktori dan lingkungan pengembangan P15` | Salinan kode P14 ke `pertemuan-15`. |
 | `memeriksa kesiapan basis data dan tabel kontak P15` | README: hasil pemeriksaan basis data. |
 | `mendokumentasikan alur operasi DELETE P15` | README: alur DELETE. |
+| `menambahkan aksi DELETE pada pemrosesan POST` | `index.php`: aksi `hapus` diizinkan. |
