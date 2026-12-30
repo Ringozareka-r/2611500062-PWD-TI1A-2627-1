@@ -9,6 +9,7 @@ Pada pertemuan 14, saya melakukan:
 5. Mempelajari alur UPDATE: POST, validasi, simpan, redirect (PRG), lalu dibaca lagi (READ).
 6. Memeriksa formulir: mode edit masih dicegah terkirim, mode tambah punya tombol Kirim dan Batal.
 7. Mengaktifkan pengiriman formulir edit dengan menghapus `onsubmit="return false;"`.
+8. Menambahkan input tersembunyi `aksi` (tambah/update) dan `id`.
 
 ## Riwayat Commit
 
@@ -21,3 +22,4 @@ Pada pertemuan 14, saya melakukan:
 | `mendokumentasikan pemahaman alur UPDATE P14` | README: alur UPDATE. |
 | `memeriksa struktur formulir edit P14` | README: hasil pemeriksaan formulir. |
 | `mengaktifkan pengiriman formulir edit melalui POST` | `index.php`: `onsubmit` dihapus. |
+| `menambahkan aksi formulir dan primary key P14` | `index.php`: input tersembunyi `aksi` dan `id`. |
