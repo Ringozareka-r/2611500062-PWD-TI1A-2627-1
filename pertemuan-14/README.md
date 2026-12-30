@@ -37,6 +37,7 @@ Pada pertemuan 14, saya melakukan:
 33. Menguji semester `0`: seluruh isian edit tetap tampil.
 34. Menguji ID `abc` dan `999`: pesan tampil tanpa tombol Simpan; POST dengan ID `abc` memblokir formulir.
 35. Memeriksa `aksi=tambah`, `aksi=update` dengan `id`, dan tanpa aksi jika record tidak ada.
+36. Memeriksa tombol Simpan Perubahan hanya ada jika record ditemukan.
 
 ## Riwayat Commit
 
@@ -77,3 +78,4 @@ Pada pertemuan 14, saya melakukan:
 | `mempertahankan nilai seluruh elemen formulir edit P14` | README: hasil uji isian lama. |
 | `menangani kondisi primary key dan record tidak ditemukan P14` | README: hasil uji ID tidak valid. |
 | `memastikan pemisahan aksi formulir tambah dan edit P14` | README: aksi tiap mode. |
+| `memastikan formulir edit berdasarkan record yang ditemukan P14` | README: tombol sesuai record. |
