@@ -40,6 +40,7 @@ Pada pertemuan 14, saya melakukan:
 36. Memeriksa tombol Simpan Perubahan hanya ada jika record ditemukan.
 37. Menyembunyikan formulir saat diblokir (diuji sementara dengan `$blokirForm = true`, lalu dihapus).
 38. Mengubah pesan data ID 5 lewat aplikasi, lalu memastikan perubahan tampil di daftar data.
+39. Mengekspor database setelah pengujian.
 
 ## Riwayat Commit
 
@@ -83,3 +84,4 @@ Pada pertemuan 14, saya melakukan:
 | `memastikan formulir edit berdasarkan record yang ditemukan P14` | README: tombol sesuai record. |
 | `mengatur penampilan formulir berdasarkan kondisi blokir P14` | `index.php`: `if (!$blokirForm)`. |
 | `memverifikasi hasil UPDATE melalui READ P14` | README: verifikasi UPDATE. |
+| `mengekspor basis data akhir P14` | `db_pwd_2611500062.sql` terbaru. |
