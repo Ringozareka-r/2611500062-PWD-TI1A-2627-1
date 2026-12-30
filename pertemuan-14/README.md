@@ -32,6 +32,7 @@ Pada pertemuan 14, saya melakukan:
 28. Memeriksa pesan berhasil dan pesan kesalahan tampil di atas formulir.
 29. Mengambil lalu menghapus session `blokir_form`.
 30. Memeriksa isian disimpan ke session pada setiap kondisi gagal.
+31. Menambahkan `$hasOldInput` untuk tahu ada isian lama atau tidak.
 
 ## Riwayat Commit
 
@@ -67,3 +68,4 @@ Pada pertemuan 14, saya melakukan:
 | `memeriksa penampilan flash message P14` | README: pesan berhasil dan gagal. |
 | `menambahkan pengelolaan session untuk PRG P14` | `index.php`: `$blokirForm`. |
 | `mempertahankan nilai masukan gagal UPDATE P14` | README: penyimpanan isian saat gagal. |
+| `mengambil kembali nilai masukan dari session P14` | `index.php`: `$hasOldInput`. |
