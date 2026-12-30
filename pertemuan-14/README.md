@@ -33,6 +33,7 @@ Pada pertemuan 14, saya melakukan:
 29. Mengambil lalu menghapus session `blokir_form`.
 30. Memeriksa isian disimpan ke session pada setiap kondisi gagal.
 31. Menambahkan `$hasOldInput` untuk tahu ada isian lama atau tidak.
+32. Isian terakhir diutamakan; kalau tidak ada, dipakai data dari database.
 
 ## Riwayat Commit
 
@@ -69,3 +70,4 @@ Pada pertemuan 14, saya melakukan:
 | `menambahkan pengelolaan session untuk PRG P14` | `index.php`: `$blokirForm`. |
 | `mempertahankan nilai masukan gagal UPDATE P14` | README: penyimpanan isian saat gagal. |
 | `mengambil kembali nilai masukan dari session P14` | `index.php`: `$hasOldInput`. |
+| `menentukan sumber nilai formulir berdasarkan session P14` | `index.php`: `$nilaiForm` dan `$minatForm`. |

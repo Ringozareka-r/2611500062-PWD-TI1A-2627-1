@@ -286,10 +286,10 @@ $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
 // Menentukan sumber nilai awal formulir.
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput; # P14
 
 // Mengubah data minat dari database menjadi larik.
-$minatForm = $recordDitemukan
+$minatForm = ($recordDitemukan && !$hasOldInput)
 	? array_map("trim", explode(",", $dataEdit["minat"]))
 	: ($oldInput["minat"] ?? []);
 
