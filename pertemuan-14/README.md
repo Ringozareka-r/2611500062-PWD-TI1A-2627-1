@@ -29,6 +29,7 @@ Pada pertemuan 14, saya melakukan:
 25. Memeriksa pola PRG: POST diproses, lalu `header()` dan `exit`.
 26. Jika UPDATE gagal, kembali ke `index.php?id=...#contact`.
 27. Memeriksa bahwa UPDATE gagal tetap membawa `id` yang sama.
+28. Memeriksa pesan berhasil dan pesan kesalahan tampil di atas formulir.
 
 ## Riwayat Commit
 
@@ -61,3 +62,4 @@ Pada pertemuan 14, saya melakukan:
 | `mendokumentasikan konsep PRG pada P14` | README: pola PRG. |
 | `menambahkan redirect PRG berdasarkan hasil UPDATE P14` | `index.php`: tujuan redirect. |
 | `mendokumentasikan pemertahanan konteks edit P14` | README: konteks edit. |
+| `memeriksa penampilan flash message P14` | README: pesan berhasil dan gagal. |
