@@ -1,1 +1,11 @@
-# pertemuan-15
+# Latihan Pertemuan 15
+
+Pada pertemuan 15, saya melakukan:
+
+1. Mempelajari ruang lingkup: hapus data (DELETE) lewat POST dan persiapan UAS.
+
+## Riwayat Commit
+
+| Commit | Yang di-commit |
+| --- | --- |
+| `mendokumentasikan ruang lingkup pengembangan P15` | README: ruang lingkup. |
