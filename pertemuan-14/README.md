@@ -19,6 +19,7 @@ Pada pertemuan 14, saya melakukan:
 15. Memeriksa normalisasi: `trim()`, pembatasan `HTML`/`CSS`, `array_unique()`, `array_values()`.
 16. Merapikan validasi PHP agar sama untuk tambah dan edit.
 17. Memastikan `$oldInput` memuat delapan isian formulir.
+18. Menyimpan kesalahan dan isian ke session; simpan data hanya jika tidak ada kesalahan.
 
 ## Riwayat Commit
 
@@ -41,3 +42,4 @@ Pada pertemuan 14, saya melakukan:
 | `mendokumentasikan normalisasi data masukan P14` | README: normalisasi data. |
 | `menyesuaikan validasi data masukan P14` | `index.php`: validasi sisi peladen. |
 | `menyusun nilai masukan formulir untuk P14` | README: isi larik `$oldInput`. |
+| `menambahkan penanganan kesalahan validasi P14` | `index.php`: cabang kesalahan, update, dan tambah. |
