@@ -31,6 +31,7 @@ Pada pertemuan 14, saya melakukan:
 27. Memeriksa bahwa UPDATE gagal tetap membawa `id` yang sama.
 28. Memeriksa pesan berhasil dan pesan kesalahan tampil di atas formulir.
 29. Mengambil lalu menghapus session `blokir_form`.
+30. Memeriksa isian disimpan ke session pada setiap kondisi gagal.
 
 ## Riwayat Commit
 
@@ -65,3 +66,4 @@ Pada pertemuan 14, saya melakukan:
 | `mendokumentasikan pemertahanan konteks edit P14` | README: konteks edit. |
 | `memeriksa penampilan flash message P14` | README: pesan berhasil dan gagal. |
 | `menambahkan pengelolaan session untuk PRG P14` | `index.php`: `$blokirForm`. |
+| `mempertahankan nilai masukan gagal UPDATE P14` | README: penyimpanan isian saat gagal. |
