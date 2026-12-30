@@ -17,6 +17,7 @@ Pada pertemuan 14, saya melakukan:
 13. Memeriksa urutan: metode, aksi, lalu primary key, masing-masing berhenti dengan `exit`.
 14. Mengambil data teks dan checkbox dari `$_POST`; pilihan ganda dibuang dengan `array_unique()`.
 15. Memeriksa normalisasi: `trim()`, pembatasan `HTML`/`CSS`, `array_unique()`, `array_values()`.
+16. Merapikan validasi PHP agar sama untuk tambah dan edit.
 
 ## Riwayat Commit
 
@@ -37,3 +38,4 @@ Pada pertemuan 14, saya melakukan:
 | `menyelesaikan pemeriksaan permintaan UPDATE P14` | README: urutan pemeriksaan permintaan. |
 | `menyesuaikan pengambilan data formulir P14` | `index.php`: pengambilan data diringkas. |
 | `mendokumentasikan normalisasi data masukan P14` | README: normalisasi data. |
+| `menyesuaikan validasi data masukan P14` | `index.php`: validasi sisi peladen. |
