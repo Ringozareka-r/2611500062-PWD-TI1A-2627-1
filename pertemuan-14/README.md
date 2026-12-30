@@ -27,6 +27,7 @@ Pada pertemuan 14, saya melakukan:
 23. Menjalankan UPDATE dan menyimpan pesan berhasil atau gagal.
 24. Menangani kegagalan `mysqli_prepare()`; proses tambah data tetap ada.
 25. Memeriksa pola PRG: POST diproses, lalu `header()` dan `exit`.
+26. Jika UPDATE gagal, kembali ke `index.php?id=...#contact`.
 
 ## Riwayat Commit
 
@@ -57,3 +58,4 @@ Pada pertemuan 14, saya melakukan:
 | `menjalankan kueri UPDATE menggunakan mysqli P14` | `index.php`: eksekusi UPDATE. |
 | `menyelesaikan proses UPDATE dan penanganan kegagalan P14` | `index.php`: penanganan gagal disiapkan. |
 | `mendokumentasikan konsep PRG pada P14` | README: pola PRG. |
+| `menambahkan redirect PRG berdasarkan hasil UPDATE P14` | `index.php`: tujuan redirect. |
