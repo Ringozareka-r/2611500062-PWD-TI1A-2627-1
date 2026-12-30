@@ -10,6 +10,7 @@ Pada pertemuan 15, saya melakukan:
 6. Menambahkan `hapus` ke daftar aksi formulir.
 7. Memvalidasi `id` untuk aksi `hapus` sebagai bilangan bulat minimal 1.
 8. Menghapus satu data dengan prepared statement dan memeriksa `mysqli_stmt_affected_rows()`.
+9. Menguji DELETE pada salinan database: ID valid terhapus, ID `999` dan `abc` ditolak dengan pesan.
 
 ## Riwayat Commit
 
@@ -23,3 +24,4 @@ Pada pertemuan 15, saya melakukan:
 | `menambahkan aksi DELETE pada pemrosesan POST` | `index.php`: aksi `hapus` diizinkan. |
 | `menambahkan validasi primary key DELETE` | `index.php`: validasi `$idHapus`. |
 | `menambahkan eksekusi DELETE dengan prepared statement` | `index.php`: kueri `DELETE`. |
+| `memeriksa penerapan PRG dan flash message DELETE` | README: PRG pada DELETE. |
