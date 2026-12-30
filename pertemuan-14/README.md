@@ -14,6 +14,7 @@ Pada pertemuan 14, saya melakukan:
 10. Memeriksa bahwa formulir hanya diproses saat metode permintaan `POST`.
 11. Menolak aksi selain `tambah` dan `update`.
 12. Memvalidasi `id` untuk aksi `update` sebagai bilangan bulat minimal 1.
+13. Memeriksa urutan: metode, aksi, lalu primary key, masing-masing berhenti dengan `exit`.
 
 ## Riwayat Commit
 
@@ -31,3 +32,4 @@ Pada pertemuan 14, saya melakukan:
 | `memeriksa metode permintaan formulir P14` | README: pemeriksaan metode POST. |
 | `menambahkan pemeriksaan aksi formulir P14` | `index.php`: pemeriksaan `$aksiForm`. |
 | `menambahkan validasi primary key untuk UPDATE P14` | `index.php`: validasi `id` dari POST. |
+| `menyelesaikan pemeriksaan permintaan UPDATE P14` | README: urutan pemeriksaan permintaan. |
