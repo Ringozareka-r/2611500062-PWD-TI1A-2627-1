@@ -36,6 +36,7 @@ Pada pertemuan 14, saya melakukan:
 32. Isian terakhir diutamakan; kalau tidak ada, dipakai data dari database.
 33. Menguji semester `0`: seluruh isian edit tetap tampil.
 34. Menguji ID `abc` dan `999`: pesan tampil tanpa tombol Simpan; POST dengan ID `abc` memblokir formulir.
+35. Memeriksa `aksi=tambah`, `aksi=update` dengan `id`, dan tanpa aksi jika record tidak ada.
 
 ## Riwayat Commit
 
@@ -75,3 +76,4 @@ Pada pertemuan 14, saya melakukan:
 | `menentukan sumber nilai formulir berdasarkan session P14` | `index.php`: `$nilaiForm` dan `$minatForm`. |
 | `mempertahankan nilai seluruh elemen formulir edit P14` | README: hasil uji isian lama. |
 | `menangani kondisi primary key dan record tidak ditemukan P14` | README: hasil uji ID tidak valid. |
+| `memastikan pemisahan aksi formulir tambah dan edit P14` | README: aksi tiap mode. |
