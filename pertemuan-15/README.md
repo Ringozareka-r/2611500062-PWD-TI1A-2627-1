@@ -9,6 +9,7 @@ Pada pertemuan 15, saya melakukan:
 5. Mempelajari alur DELETE: konfirmasi, POST, validasi `id`, hapus, redirect.
 6. Menambahkan `hapus` ke daftar aksi formulir.
 7. Memvalidasi `id` untuk aksi `hapus` sebagai bilangan bulat minimal 1.
+8. Menghapus satu data dengan prepared statement dan memeriksa `mysqli_stmt_affected_rows()`.
 
 ## Riwayat Commit
 
@@ -21,3 +22,4 @@ Pada pertemuan 15, saya melakukan:
 | `mendokumentasikan alur operasi DELETE P15` | README: alur DELETE. |
 | `menambahkan aksi DELETE pada pemrosesan POST` | `index.php`: aksi `hapus` diizinkan. |
 | `menambahkan validasi primary key DELETE` | `index.php`: validasi `$idHapus`. |
+| `menambahkan eksekusi DELETE dengan prepared statement` | `index.php`: kueri `DELETE`. |
