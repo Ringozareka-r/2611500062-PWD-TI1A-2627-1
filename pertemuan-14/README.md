@@ -23,6 +23,7 @@ Pada pertemuan 14, saya melakukan:
 19. Memeriksa record ada di tabel sebelum diubah.
 20. Menyusun kueri `UPDATE` delapan kolom dengan `WHERE id = ?`.
 21. Menyiapkan statement UPDATE dengan `mysqli_prepare()`.
+22. Mengikat sembilan parameter bertipe `ssisssssi`.
 
 ## Riwayat Commit
 
@@ -49,3 +50,4 @@ Pada pertemuan 14, saya melakukan:
 | `menambahkan pemeriksaan keberadaan record untuk UPDATE P14` | `index.php`: `SELECT id` sebelum UPDATE. |
 | `menyusun kueri UPDATE tabel kontak P14` | `index.php`: kueri `UPDATE`. |
 | `menyiapkan statement UPDATE menggunakan mysqli_prepare` | `index.php`: `mysqli_prepare()`. |
+| `mengikat parameter kueri UPDATE P14` | `index.php`: `mysqli_stmt_bind_param()`. |
